@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>宜蘭高中｜實驗室申請測試站</title>
+    <base target="_top" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f4ef;
+        color: #263c36;
+        font:
+          16px system-ui,
+          sans-serif;
+      }
+      header {
+        background: #34483f;
+        color: white;
+        padding: 24px;
+      }
+      header small {
+        letter-spacing: 2px;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 20px;
+      }
+      section,
+      article {
+        background: white;
+        border: 1px solid #deded5;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 0 0 16px;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0 0 12px;
+      }
+      label {
+        display: block;
+        margin: 12px 0 5px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+      }
+      input:not([type="checkbox"]),
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+        background: white;
+      }
+      button {
+        cursor: pointer;
+        background: #34483f;
+        color: white;
+        border: 0;
+        border-radius: 7px;
+        padding: 10px 15px;
+        margin: 6px 5px 0 0;
+      }
+      button.secondary {
+        background: #e7e8e0;
+        color: #34483f;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      canvas {
+        width: 100%;
+        height: 150px;
+        touch-action: none;
+        border: 1px solid #999;
+        border-radius: 6px;
+        background: white;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 10px;
+      }
+      .muted {
+        color: #68736e;
+        font-size: 14px;
+      }
+      .status {
+        display: inline-block;
+        background: #e6ece3;
+        padding: 4px 8px;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+      #msg {
+        white-space: pre-wrap;
+        color: #a33;
+      }
+      pre {
+        white-space: pre-wrap;
+        font: inherit;
+      }
+      dialog {
+        width: min(95%, 700px);
+        border: 1px solid #aaa;
+        border-radius: 10px;
+      }
+      [hidden] {display:none!important}
+      .nav {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+      .nav button {margin:0;background:#e5e8e1;color:#34483f}
+      .nav button.selected {background:#34483f;color:white}
+      .metric {background:#f4f6f1;border-radius:8px;padding:15px}
+      .metric strong {display:block;font-size:28px;margin-top:5px}
+      #progress {padding:12px;background:#e6ece3;border-radius:8px;margin-bottom:12px}
+      #msg:not(:empty) {background:#fff1ed;padding:12px;border-radius:8px}
+      #previewBar {background:#fff3ce;border:1px solid #d6ac51;padding:12px;border-radius:8px;margin-bottom:16px}
+      #stampPreview {object-fit:contain}
+      .empty {color:#68736e;padding:20px;text-align:center;background:white;border-radius:8px}
+      .wide {overflow-x:auto}
+      table {border-collapse:collapse;width:100%;font-size:14px} td,th {padding:10px;text-align:left;border-bottom:1px solid #ddd;vertical-align:top}
+      @media print {
+        body:not(.guard-print) #form {display:none}
+        #who {display:none}
+        header,
+        button,
+        #msg, #adminNav, #progress, #filters {
+          display: none;
+        }
+        body {
+          background: white;
+        }
+      }
+    
+.cal-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.cal-tools input{max-width:180px}.cal-tools button{margin:0}.cal-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:12px 0}.cal-dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}.cal-scroll{overflow-x:auto}.cal-board{min-width:760px}.cal-row{display:grid;grid-template-columns:150px 1fr;align-items:stretch;border-bottom:1px solid #e0e4dc;min-height:55px}.cal-label{padding:12px 8px;font-size:14px}.cal-track{position:relative;background:repeating-linear-gradient(to right,#e5e8e1 0,#e5e8e1 1px,transparent 1px,transparent var(--tick));min-height:54px}.cal-axis{display:flex;justify-content:space-between;font-size:11px;padding:8px 0}.cal-event{position:absolute;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;text-align:left;padding:5px 7px;margin:0;border-radius:4px;color:#22352b;min-width:0;box-shadow:inset 3px 0 #578363}.cal-event.pending{background:#f2dfb4;box-shadow:inset 3px 0 #b78832}.cal-event.approved{background:#d8e8d7}.cal-week{min-width:850px;table-layout:fixed}.cal-week th:first-child{width:150px}.cal-week td{padding:5px;vertical-align:top}.cal-week th:first-child{position:sticky;left:0;background:#f4f6f1;z-index:1}.cal-scroll{overscroll-behavior-x:contain}@media(max-width:600px){.cal-tools button{flex:1 1 auto}.cal-week{min-width:800px}.cal-week th:first-child{width:108px}.cal-scroll{border:1px solid #e0e4dc;border-radius:6px}}@media print{.cal-week th:first-child{position:static}}.cal-chip{display:block;width:100%;margin:3px 0;padding:6px;font-size:12px;color:#263c36;text-align:left;overflow-wrap:anywhere}.cal-chip.approved{background:#d8e8d7}.cal-chip.pending{background:#f2dfb4}.cal-card{margin:0;padding:14px}.cal-disabled{background:#eee;color:#555;padding:8px;border-radius:5px}.cal-note{font-size:13px;color:#68736e}.cal-legend .approved{background:#85ab87}.cal-legend .pending{background:#d8b05d}.cal-legend .disabled{background:#999}.cal-print #calContent{display:block}@media print{body.cal-print header,body.cal-print #who,body.cal-print #previewBar,body.cal-print #adminNav,body.cal-print #filters,body.cal-print #list,body.cal-print #msg,body.cal-print #progress,body.cal-print .cal-tools,body.cal-print #studentFields{display:none!important}body.cal-print #form{display:block!important}body.cal-print main{max-width:none;padding:0}body.cal-print .cal-scroll{overflow:visible}body.cal-print .cal-board,body.cal-print .cal-week{min-width:0}body.cal-print .cal-event,body.cal-print .cal-chip{display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}body.cal-print section{border:0;padding:0}body.cal-print .cal-row{break-inside:avoid}body.cal-print .cal-label{font-size:11px}body.cal-print .cal-event{font-size:10px}body.cal-print .cal-card{break-inside:avoid}@page{margin:10mm}}
+
+
+body.student085 main{max-width:680px}body.student085 header{padding:15px 18px}body.student085 header h1{font-size:24px;margin:4px 0}body.student085 section,body.student085 article{padding:15px;margin-bottom:12px}body.student085 button{min-height:44px}body.student085 input:not([type=checkbox]),body.student085 select,body.student085 textarea{font-size:16px;min-width:0}body.student085 .studentnav085{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}body.student085 .studentnav085 button{margin:0}body.student085 .studentmeta085{font-size:13px;color:#68736e;overflow-wrap:anywhere}body.student085 .studentactions085{display:flex;flex-wrap:wrap;gap:6px}body.student085 .studentactions085 button{margin:0}body.student085 details{margin:10px 0}body.student085 summary{cursor:pointer;padding:10px 0;font-weight:600}body.student085 .studentprimary085{width:100%;margin:12px 0 0}body.student085 .studentrow085{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}body.student085 #who{font-size:14px}body.student085 #studentFields h2{font-size:20px}body.student085 article h3{font-size:17px;margin:8px 0}body.student085 dialog{max-height:90vh;overflow:auto} @media(max-width:600px){body.student085 main{padding:10px}body.student085 .grid{grid-template-columns:minmax(0,1fr)}body.student085 #studentFields .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.required087{color:#b42318;font-weight:700;margin-left:3px}
+body[data-role090="teacher"] main{display:flex;flex-direction:column}body[data-role090="teacher"] #form{order:2}body[data-role090="teacher"] #filters{order:0}body[data-role090="teacher"] #list{order:1;margin-bottom:22px}
+/* YLHS design tokens: Cal.com-inspired forms / Vercel-inspired administration */
+:root{--blue:#00396a;--action:#145589;--ink:#182435;--muted:#627082;--line:#dce3ea;--soft:#f5f7fa;--white:#fff;--radius:6px}
+body{background:var(--white);color:var(--ink);font:15px/1.55 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}header,body.student085 header{background:white;color:var(--ink);border-bottom:1px solid var(--line);padding:0 24px}.brand090{max-width:1200px;margin:auto;display:flex;align-items:center;gap:12px;min-height:72px}.brand090 img{width:34px;height:40px;object-fit:contain}.brand090 h1,body.student085 .brand090 h1{font-size:21px;line-height:1.2;letter-spacing:-.6px;margin:0;font-weight:700;color:var(--blue)}.brand090 span{font-size:12px;color:var(--muted)}.brand090 .version090{margin-left:auto;letter-spacing:0;color:var(--muted);font-size:12px}main{max-width:1200px;padding:24px}#who{margin:0 0 18px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}section,article,body.student085 section,body.student085 article{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0;margin:0 0 12px;background:white}h2{font-size:22px;line-height:1.35;font-weight:650;letter-spacing:-.35px}h3{font-size:16px;font-weight:650}p{margin:8px 0 12px}label{font-size:14px;font-weight:600;margin:15px 0 6px}input:not([type=checkbox]),select,textarea{border:1px solid #c9d3df;border-radius:var(--radius);color:var(--ink);padding:10px 12px;min-height:40px;max-width:100%}textarea{resize:vertical}input[type=checkbox]{accent-color:var(--action);width:17px;height:17px;vertical-align:middle}button{background:var(--blue);border:1px solid var(--blue);border-radius:var(--radius);font-size:14px;font-weight:600;padding:8px 13px;min-height:38px;line-height:1.4}button.secondary{background:white;color:var(--blue);border:1px solid var(--line)}button:hover:not(:disabled){filter:brightness(.94)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #2171b5;outline-offset:2px}button:disabled{cursor:not-allowed}a{color:var(--action)}.muted,.empty,body.student085 .studentmeta085{color:var(--muted)}.status{background:none;color:var(--muted);font-size:12px;font-weight:600;padding:0;border-radius:0}.status:before{content:"";display:inline-block;background:#8290a0;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}.status[data-tone=approved]:before{background:#21805b}.status[data-tone=pending]:before{background:#ac7200}.status[data-tone=stop]:before{background:#b42318}.nav{gap:0;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;flex-wrap:nowrap}.nav button,.nav button.selected{white-space:nowrap;background:white;color:var(--muted);border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 14px}.nav button.selected{color:var(--blue);border-bottom-color:var(--blue)}.metric{background:white;border:1px solid var(--line);border-radius:6px;padding:16px;color:var(--muted);font-size:13px}.metric strong{color:var(--ink);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}#progress{background:#eef4fa;color:var(--blue);border-radius:6px}#filters{padding-top:0}.empty{border:1px dashed var(--line);border-radius:6px}pre{overflow-wrap:anywhere;word-break:break-word}dialog{border:1px solid var(--line);border-radius:8px;padding:24px;max-height:90dvh;overflow:auto;color:var(--ink);box-shadow:0 16px 48px #18243522}dialog::backdrop{background:#18243566}dialog pre{background:var(--soft);padding:14px;border:1px solid var(--line);border-radius:6px;font-size:14px}canvas{border:1px solid #aebccd;border-radius:6px}table{font-size:13px}td,th{border-bottom:1px solid var(--line);padding:10px}th{font-weight:600;background:var(--soft)}.cal-week{border:1px solid var(--line)}.cal-week td,.cal-week th{border-right:1px solid var(--line)}.cal-week th:first-child{background:var(--soft)}.cal-week td{height:68px}.cal-chip.approved{background:#e5effa;border-color:#bfd3e8;color:#00396a}.cal-chip.pending{background:#fff5dd;border-color:#e9d5a2;color:#805500}.cal-legend .approved{background:#3974ac}.cal-legend .pending{background:#bd922c}.cal-note{color:var(--muted)}.cal-scroll{border-color:var(--line)}.cal-tools button{font-size:13px}.cal-tools input{width:auto;min-width:130px}.cal-disabled{background:#eef0f3}.admin-table090{width:100%;border:1px solid var(--line);min-width:760px}.admin-table090 td{vertical-align:top}.admin-table090 h3{margin:0 0 4px}.admin-table090 p,.admin-table090 pre{margin:4px 0;font-size:12px}.admin-table090 .actions090{min-width:190px}.admin-table090 .actions090 button{font-size:12px;min-height:32px;padding:5px 9px}.admin-table090 .muted{font-size:12px}.admin-table090 td:first-child{width:29%}.admin-table090 td:nth-child(2){width:25%}.admin-table090 td:nth-child(3){width:25%}.studentnav085{border-bottom:1px solid var(--line);gap:0!important}.studentnav085 button,.studentnav085 button.secondary{background:white;color:var(--blue);border:0;border-bottom:2px solid var(--blue);border-radius:0}.studentnav085 button.secondary{border-bottom-color:transparent;color:var(--muted)}body.student085 main{max-width:620px;padding:20px}body.student085 #studentFields{border:0;padding-top:8px}body.student085 #studentFields h2{font-size:23px}body.student085 #studentFields textarea{min-height:64px}body.student085 details{border-bottom:1px solid var(--line);margin:0}body.student085 summary{font-size:14px;color:var(--blue)}body.student085 #studentCalendar085>button{font-size:12px;min-height:32px;margin-top:8px;padding:5px 9px}body.student085 .studentactions085{gap:8px}body.student085 #list article{padding:14px 0}body.student085 .studentprimary085{min-height:48px}body.student085 #studentTools081 section{padding-top:8px}body.student085 .studentmeta085{margin:4px 0}body.student085 #studentFields label:has(input[type=checkbox]){font-weight:400;font-size:13px;line-height:1.6}body.student085 #studentFields #availability:empty{display:none}
+@media(max-width:600px){header,body.student085 header{padding:0 16px}.brand090{min-height:64px}.brand090 h1,body.student085 .brand090 h1{font-size:19px}.brand090 img{width:29px;height:35px}main,body.student085 main{padding:16px}.brand090 .version090{font-size:11px}section,article,body.student085 section,body.student085 article{padding:14px 0}dialog{padding:16px;width:calc(100% - 24px);max-width:calc(100% - 24px)}.nav{margin-right:-16px}.metric{padding:10px}.metric strong{font-size:24px}.cal-tools input{flex:1 1 130px}.cal-week{min-width:800px}.studentactions085 button{flex:1 1 auto}h2{font-size:20px}}
+@media print{header,body.student085 header{display:none!important}.admin-table090{min-width:0}.wide{overflow:visible}section,article{border:0}button{display:none!important}}
+
+/* YLHS Paper — Notion reference, adapted for operational school UI */
+:root{--blue:#00396a;--action:#145589;--ink:#211f1c;--muted:#615d59;--line:rgba(0,0,0,.10);--soft:#f6f5f4;--white:#fff;--radius:8px;--sky:#e6f0f9;--space:4px;--paper:#f6f5f4;--border:#e3e0dc}
+body{background:var(--paper);font-family:Inter,system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.5;color:var(--ink)}
+header,body.student085 header{background:var(--paper);border-bottom:1px solid var(--line);padding:0 24px;position:relative}.brand090{max-width:1280px;min-height:64px;gap:12px}.brand090 h1,body.student085 .brand090 h1{font-size:20px;letter-spacing:-.02em;color:var(--blue)}.brand090 span{color:var(--muted)}.brand090 img{width:32px;height:40px}.brand090 .version090{color:var(--muted);font-size:12px}
+main{max-width:1280px;padding:32px 28px}#who{font-size:13px;margin-bottom:20px;color:var(--muted)}h2{font-size:24px;line-height:1.3;letter-spacing:-.015em;font-weight:700;margin:0 0 12px}h3{font-size:16px;line-height:1.45;font-weight:600}p{line-height:1.55}.muted{font-size:14px;color:var(--muted)}
+section,article,body.student085 section,body.student085 article{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:24px;margin:0 0 16px;box-shadow:none}#filters{padding:16px 20px}#filters>label{margin-top:0}#filters .grid{gap:8px}label{font-weight:500;font-size:14px;margin:16px 0 6px}input:not([type=checkbox]),select,textarea{background:#fff;border:1px solid #d9d6d1;border-radius:8px;font-size:16px;padding:10px 12px;min-height:44px;color:var(--ink)}input:focus,textarea:focus,select:focus{border-color:var(--action)}button{background:var(--blue);color:white;border:1px solid var(--blue);border-radius:8px;font-weight:500;padding:9px 15px;min-height:40px;font-size:14px;transition:background 200ms ease,border-color 200ms ease,color 200ms ease}button.secondary{background:var(--sky);color:var(--blue);border:1px solid transparent}button.secondary:hover:not(:disabled){background:#d7e7f5}button:hover:not(:disabled){filter:none;background:var(--action)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--action);outline-offset:2px}a{color:var(--blue)}
+.nav{border:0;gap:4px;background:transparent;margin-bottom:24px;scrollbar-width:thin}.nav button,.nav button.selected{border:0;background:transparent;border-radius:8px;color:var(--muted);padding:10px 12px;font-weight:500}.nav button.selected{background:var(--sky);color:var(--blue);font-weight:600}.nav button:hover:not(:disabled){background:#eae8e5;color:var(--ink)}.metric{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:13px;color:var(--muted)}.metric strong{font-size:32px;color:var(--blue);font-weight:600;letter-spacing:-.03em}
+#list>h2{margin:24px 0 12px}.wide{background:white;border:1px solid var(--line);border-radius:12px}.admin-table090{border:0;min-width:760px}.admin-table090 th{background:#faf9f8;color:var(--muted);font-weight:500;padding:12px 14px}.admin-table090 td{padding:14px;vertical-align:top}.admin-table090 tbody tr:last-child td{border-bottom:0}.admin-table090 tbody tr:hover{background:#faf9f8}.admin-table090 .actions090 button{font-size:13px;min-height:36px}.admin-table090 .actions090 button[onclick^="openDetail"]{background:var(--sky);border-color:transparent;color:var(--blue)}.admin-table090 .actions090 button[onclick^="openDetail"]:hover{background:#d7e7f5}.admin-table090 h3{font-size:15px}.status{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;background:#eeece9;color:#615d59;border-radius:9999px;font-weight:500;line-height:1.5;font-size:12px}.status:before{margin:0;width:6px;height:6px;background:currentColor}.status[data-tone=approved]{background:#e4eee7;color:#306343}.status[data-tone=pending]{background:#f9ecd3;color:#805600}.status[data-tone=stop]{background:#f7e4e1;color:#9c3029}
+.cal-scroll{background:white;border:1px solid var(--line);border-radius:8px}.cal-week{border:0;min-width:840px}.cal-week th,.cal-week th:first-child{background:#f6f5f4;color:var(--muted);font-weight:500}.cal-week td{height:76px;color:#8b8580}.cal-week td,.cal-week th{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.cal-week .cal-chip.approved{background:#e6f0f9;color:var(--blue);border:0;border-left:3px solid #145589;border-radius:4px}.cal-week .cal-chip.pending{background:#f9ecd3;color:#805600;border:0;border-left:3px solid #ad7b24;border-radius:4px}.cal-note{font-size:13px}.cal-tools button{min-height:40px}.cal-tools input{font-size:14px}.cal-legend{font-size:13px}
+dialog{border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:none;background:#fff}dialog::backdrop{background:#211f1c66}dialog pre{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px;line-height:1.65}canvas{border:1px solid #c7c3be;border-radius:8px}#progress{background:var(--sky);color:var(--blue)}#previewBar{background:#fff6e5;border-color:#ead9b9;border-radius:8px}.empty{background:#fff;border:1px solid var(--line);border-radius:12px}
+body.student085 main{max-width:680px;padding:24px 20px}body.student085 #studentFields{border:1px solid var(--line);padding:24px;background:#fff}body.student085 #studentFields h2{font-size:26px;letter-spacing:-.02em}body.student085 #studentFields textarea{min-height:70px}body.student085 .studentnav085{background:transparent;border:0;gap:4px!important;margin-bottom:16px}.studentnav085 button,.studentnav085 button.secondary{border:0;border-radius:8px;background:var(--sky);color:var(--blue);font-weight:600}.studentnav085 button.secondary{background:transparent;color:var(--muted)}body.student085 details{border:1px solid var(--line);border-radius:8px;background:#fff;margin:0 0 8px}body.student085 details summary{padding:12px 14px;color:var(--ink);font-weight:500}body.student085 details #calSection{border:0;padding:14px;margin:0}body.student085 #studentCalendar085>button{background:transparent;color:var(--muted);padding:5px 0;margin:0 0 12px;border:0}body.student085 #list article{padding:20px;margin-bottom:12px}body.student085 #list article h3{font-size:18px;margin-top:10px}body.student085 .studentmeta085{color:var(--muted);font-size:13px}body.student085 #studentTools081 section{padding:20px}body.student085 .studentprimary085{min-height:48px;background:var(--blue)}.paper-intro091{border-left:3px solid var(--blue);padding:8px 12px;background:var(--paper);border-radius:0 4px 4px 0;font-size:14px;color:var(--muted);margin-bottom:20px}.form-heading091{font-size:15px;font-weight:600;color:var(--blue);padding-top:20px;margin:24px 0 4px;border-top:1px solid var(--line)}.form-heading091.first{border:0;padding-top:0;margin-top:20px}.form-actions091{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.form-actions091 button{margin:0;width:100%;min-height:48px}.form-actions091 .studentprimary085{margin:0!important}.form-actions091 .secondary{background:var(--sky)}
+@media(max-width:600px){header,body.student085 header{padding:0 16px}main,body.student085 main{padding:16px 12px}.brand090{min-height:64px}.brand090 h1,body.student085 .brand090 h1{font-size:19px}body.student085 #studentFields,section,article,body.student085 section,body.student085 article{padding:16px}body.student085 #studentFields h2{font-size:24px}body.student085 #studentFields label{margin-top:12px}body.student085 .studentnav085 button{min-height:44px}dialog{padding:16px}.nav{margin-right:0}.metric strong{font-size:25px}.form-heading091{margin-top:20px;padding-top:16px}.form-actions091{grid-template-columns:1fr}.form-actions091 button{min-height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}@media print{body,main{background:white!important}section,article,.wide,.cal-scroll{border:0!important;box-shadow:none!important}header{display:none!important}}
+
+
+.brand090 h1,body.student085 .brand090 h1{letter-spacing:0;line-height:1.4}.brand090>div{min-width:0}.brand090 img{flex-shrink:0}.version090{flex-shrink:0}@media(max-width:600px){.brand090 h1,body.student085 .brand090 h1{font-size:16px;overflow-wrap:anywhere}.brand090{gap:8px}.brand090 .version090{font-size:10px}}
+
+/* v0.9.5: YLHS eSign experience -- one canvas, same strokes in both views. */
+.identity095{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:18px}
+.identity095 #who{margin:0;font-size:14px;overflow-wrap:anywhere}
+.identity095 a{color:var(--blue);font-size:13px;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+.account-help095{max-width:680px}.account-help095 p{overflow-wrap:anywhere}.account-help095 a{color:var(--blue)}
+#dlg{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+#sigArea095{margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+#sigArea095 .sig-context095{font-size:14px;line-height:1.4;color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+#sigArea095 .sig-context095 strong{display:block;font-size:17px;color:var(--ink);margin-bottom:2px}
+#pad{display:block;box-sizing:content-box;width:calc(100% - 2px);max-width:898px;height:auto;aspect-ratio:5/2;touch-action:none;background:#fff;border:1px solid #aaa6a0;border-radius:8px;cursor:crosshair;margin:0 auto;user-select:none;-webkit-user-select:none}
+.sig-toolbar095{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.sig-toolbar095 button{margin:0;min-height:44px}.sig-toolbar095 .sig-expand095{margin-left:auto}
+.sig-submit095{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.sig-submit095 button{margin:0;min-height:44px}.sig-consent095{display:flex;align-items:flex-start;gap:8px;line-height:1.45;font-weight:500;margin:12px 0 8px}.sig-consent095 input{margin:3px 0 0;flex-shrink:0;width:18px;height:18px}
+.sig-hint095{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+#dlg.sig-full095{width:min(96vw,1000px);max-width:96vw;max-height:96dvh;padding:16px;margin:auto}
+#dlg.sig-full095 .sig-hide095,#dlg.sig-full095 #closeDetail095{display:none!important}
+#dlg.sig-full095 #sigArea095{margin:0;padding:0;border:0}
+#dlg.sig-full095 #dialogError:empty{display:none}#dialogBusy095:not([hidden]){background:var(--sky);color:var(--blue);border-radius:8px;padding:10px;margin:0 0 8px;font-size:14px}
+#dlg.sig-full095 .sig-context095{padding-bottom:8px;border-bottom:1px solid var(--line)}
+#dlg.sig-full095 #pad{width:calc(100% - 2px);max-width:898px}
+@media (orientation:landscape) and (max-height:600px){
+  #dlg.sig-full095{box-sizing:border-box;width:100%;height:100%;max-width:100%;max-height:100%;max-height:100dvh;margin:0;border:0;border-radius:0;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
+  #dlg.sig-full095 #sigArea095{display:grid;grid-template-columns:minmax(0,1fr) minmax(166px,28%);grid-template-rows:auto 1fr auto;gap:8px 14px;align-items:start}
+  #dlg.sig-full095 .sig-context095{grid-column:1/-1;grid-row:1}
+  #dlg.sig-full095 #sigDrawing095{grid-column:1;grid-row:2/4;min-width:0}
+  #dlg.sig-full095 #sigDrawing095>label{display:none}
+  #dlg.sig-full095 #pad{width:min(calc(100% - 2px),max(220px,calc((100dvh - 118px)*2.5)));}
+  #dlg.sig-full095 .sig-consent095{grid-column:2;grid-row:2;align-self:start}
+  #dlg.sig-full095 .sig-submit095{grid-column:2;grid-row:3;align-self:end;margin:0}
+  #dlg.sig-full095 .sig-submit095>button{width:100%}
+  #dlg.sig-full095 .sig-toolbar095 .sig-expand095{margin-left:0}
+  #dlg.sig-full095 .sig-context095{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 12px;margin-bottom:8px}
+  #dlg.sig-full095 .sig-context095 strong{margin:0}
+  #dlg.sig-full095 .sig-consent095{font-size:13px;margin:8px 0 4px}
+  #dlg.sig-full095 .sig-hint095{display:none}
+  #dlg.sig-full095 .sig-toolbar095 button,#dlg.sig-full095 .sig-submit095 button{min-height:40px}
+}
+@media(max-width:600px){.identity095{margin-bottom:12px}.identity095 a{font-size:12px}.sig-toolbar095 .sig-expand095{margin-left:0}.sig-submit095>button{width:100%}}
+@media print{.identity095{display:none!important}}
+
+#recover096:not([hidden]),#recoverDialog096:not([hidden]){padding:12px;border:1px solid #9eb5c8;background:#eff5fa;border-radius:8px;margin:8px 0}
+#recover096 p,#recoverDialog096 p{margin:0 0 8px}
+ .systemIntro096{font-size:14px;color:var(--muted,#52616c);line-height:1.7;margin:0 0 14px}
+ .studentProgress096{margin:12px 0;padding:12px;border:1px solid #dbe4eb;background:#fff;border-radius:8px;box-shadow:none}
+ .flowHeading096{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:13px;line-height:1.5}
+ .flowHeading096 strong{color:#00396a;font-size:14px}
+ .flow096{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1.6fr;gap:8px;align-items:stretch}
+ .flowStep096{display:flex;gap:5px;align-items:center;min-width:0;padding:6px;border-radius:6px;background:#f2f3f4;color:#59636c;font-size:12px;line-height:1.3}
+ .flowStep096 small{display:block;font-size:10px;margin-top:3px;font-weight:normal}
+ .flowStep096[data-state=done]{background:#e7f1ec;color:#235a42}.flowStep096[data-state=current]{background:#e7f0fa;color:#00396a;border:1px solid #7aabdb;font-weight:700}
+ .flowMark096{font-size:13px;flex:none}.flowBranch096{display:grid;grid-template-rows:1fr 1fr;gap:4px;border-left:2px solid #9cb3c8;padding-left:5px}
+ @media(max-width:700px){.flow096{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.flowStep096{font-size:12px;min-height:37px}.flow096>.flowStep096:last-child{grid-column:span 2}.studentProgress096{padding:10px}}
+ .parentBrief{padding:14px;background:#f0f5fa;line-height:1.75;border-radius:9px;overflow-wrap:anywhere}
+ .parentBrief strong{color:#00396a;font-size:18px}
+ .parentText{white-space:pre-wrap;overflow-wrap:anywhere}
+ #dlg:not(.sig-full095) .parentSimple .sig-context095,#dlg .parentSimple .sig-hint095{display:none}
+ #dlg .parentSimple .sig-consent095{display:block;font-size:15px;line-height:1.6}
+ .parentSimple .sig-submit095 button{width:100%}
+/* r4 手機閱讀與循序填寫。只調整學生頁，列印與橫式簽名沿用原版。 */
+#reading096{display:none}
+@media screen and (max-width:760px), screen and (pointer:coarse) {
+ body.student085{--read:1.125rem;--hint:1rem;font-size:var(--read);line-height:1.6;overflow-wrap:anywhere}
+ body.student085.large096{--read:1.375rem;--hint:1.1875rem}
+ body.student085 main{padding:12px}
+ body.student085 .brand090{flex-wrap:wrap;gap:4px 10px;padding:10px 0}
+ body.student085 .brand090>div{flex:1 1 180px}
+ body.student085 .brand090 h1{font-size:1.25rem}
+ body.student085 .version090{margin-left:auto;font-size:13px}
+ body.student085 .identity095{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+ body.student085 #who{width:100%;margin:0;font-size:var(--hint)}
+ body.student085 .identity095 a{font-size:15px}
+ body.student085 #reading096{display:block;margin:0 0 0 auto;padding:6px 10px;font-size:16px;min-height:44px}
+ body.student085 #studentFields,body.student085 #list article,body.student085 #studentTools081 section{padding:16px 12px}
+ body.student085 #studentFields h2{font-size:1.5rem}
+ body.student085 #form .form-heading091{font-size:1.22em;line-height:1.4;margin:28px 0 8px;padding-top:22px}
+ body.student085 #form .form-heading091.first{margin-top:18px;padding-top:0}
+ body.student085 #form label,body.student085 #studentFields label{display:block;margin:20px 0 7px;font-size:var(--read);line-height:1.5}
+ body.student085 main input:not([type=checkbox]),body.student085 main select,body.student085 #form textarea{
+   display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;height:auto;min-height:54px;
+   padding:11px 10px;font-size:var(--read);line-height:1.5;scroll-margin-block:20px;border-color:#a4b2be}
+ body.student085 #form textarea{min-height:7em;resize:vertical}
+ body.student085 #form #description{min-height:9em}
+ body.student085 #days input{margin:10px 0}
+ body.student085 #consent{width:25px;height:25px;vertical-align:middle;accent-color:#00396a}
+ body.student085 .studentrow085,body.student085 .form-actions091,body.student085 .studentactions085{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ body.student085 .studentrow085{gap:0}
+ body.student085 main button,body.student085 .studentnav085 button,body.student085 #dlg:not(.sig-full095) button{font-size:var(--read);line-height:1.45;min-height:52px;padding:10px 8px;white-space:normal;margin-inline:0}
+ body.student085 #form .form-actions091 button{min-height:58px}
+ body.student085 .studentnav085 button{padding-inline:2px}
+ body.student085 main summary{font-size:var(--read)}
+ body.student085 main :is(.muted,.paper-intro091,.systemIntro096,.studentmeta085,.status,.flowHeading096,#availability,#msg){font-size:var(--hint);line-height:1.6}
+ body.student085 .systemIntro096{padding:0 14px 14px}
+ body.student085 #list article h3{font-size:1.17em}
+ body.student085 #list .studentProgress096{padding:10px}
+ body.student085 .flowHeading096 strong,body.student085 .flowStep096{font-size:var(--read)}
+ body.student085 .flow096{grid-template-columns:minmax(0,1fr)}
+ body.student085 .flow096>.flowStep096:last-child{grid-column:auto}
+ body.student085 .flowStep096{padding:10px;gap:10px;line-height:1.5}
+ body.student085 .flowStep096 small{font-size:var(--hint);display:inline;margin-left:10px}
+ body.student085 .flowBranch096{padding-left:12px;border-left-width:3px}
+ body.student085 #dlg:not(.sig-full095){box-sizing:border-box;width:calc(100% - 12px);max-width:680px;max-height:96vh;max-height:96dvh;padding:14px;overscroll-behavior:contain}
+ body.student085 #dlg:not(.sig-full095) :is(.parentText,.parentBrief,.sig-consent095,label,p){font-size:var(--read);line-height:1.6}
+ body.student085 #dlg:not(.sig-full095) .sig-toolbar095{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.student085 #dlg:not(.sig-full095) #expand095{grid-column:1/-1;margin:0;color:#00396a;background:#e7f0fa}
+ body.student085 #dlg:not(.sig-full095) #pad{border-color:#537799}
+}
+/* r5 學生進度、取消與家長全頁簽名 */
+body.student085 #list .cancelLink096{
+ display:block;width:auto;margin:10px 0 0 auto;padding:8px 4px;min-height:44px;
+ color:#5c6470;background:none;border:0;font-size:1rem;font-weight:400;
+ text-decoration:underline;text-underline-offset:4px;box-shadow:none
+}
+body.student085 #list .cancelLink096:hover{color:#922f28;background:#fff5f3}
+body.student085 .studentProgress096 .flow096{display:block}
+body.student085 .studentProgress096 .flowStep096{
+ display:flex;position:relative;gap:12px;align-items:center;padding:6px 0;min-height:40px;
+ font-size:var(--read,1rem);line-height:1.5;border:0;background:transparent;border-radius:0
+}
+body.student085 .flowStep096>span:last-child{display:flex;align-items:center;justify-content:space-between;flex:1;gap:4px;flex-wrap:wrap}
+body.student085 .flowStep096 small{font-size:var(--hint,.95rem);margin:0;font-weight:400}
+body.student085 .flowMark096{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#edf0f2;color:#697784;font-size:16px;line-height:1;z-index:1}
+body.student085 .flowStep096[data-state=done] .flowMark096{background:#247151;color:white}
+body.student085 .flowStep096[data-state=current] .flowMark096{color:white;background:#00396a;font-size:12px}
+body.student085 .flowStep096[data-state=current] small{color:#00396a;font-weight:600}
+body.student085 .flow096{position:relative}
+body.student085 .flow096:before{content:"";position:absolute;left:11px;top:20px;bottom:20px;width:2px;background:#d3dee7}
+body.student085 .flow096>.flowBranch096{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;
+ gap:8px 0;position:relative;padding:10px 0 12px;border:0;background:#eff5fa;border-radius:12px
+}
+body.student085 .flowBranch096:before{
+ content:"可同時辦理";grid-column:1/-1;text-align:center;font-size:var(--hint,.95rem);color:#455f77
+}
+body.student085 .flowBranch096 .flowStep096{
+ display:grid;grid-template-columns:auto auto;justify-content:center;align-content:start;
+ padding:0 3px;text-align:center;font-weight:700;overflow-wrap:anywhere
+}
+body.student085 .flowBranch096 .flowStep096+ .flowStep096{border-left:1px solid #c5d9e9}
+body.student085 .flowBranch096 .flowStep096>span:last-child{display:contents}
+body.student085 .flowBranch096 .flowMark096{width:21px;height:21px;margin-right:6px}
+body.student085 .flowBranch096 .flowStep096 small{grid-column:1/-1;font-weight:400}
+@media(max-width:360px){
+ body.student085 .flowBranch096 .flowStep096{grid-template-columns:100%;justify-items:center}
+ body.student085 .flowBranch096 .flowMark096{margin:0 0 3px}
+}
+
+body.student085 #list .studentProgress096{margin:16px 0 0;padding:14px 0 0;border:0;border-top:1px solid #dce2e6;border-radius:0}
+body.student085 .flowHeading096{margin-bottom:6px}
+body.student085 .flowHeading096 strong{font-size:var(--read,1.1rem)}
+body.student085 #dlg.parentPage096[open]:not(.sig-full095){
+ position:fixed;inset:0;box-sizing:border-box;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
+ margin:0;padding:0 max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+ overflow:auto;overscroll-behavior:contain;background:white;border:0;border-radius:0
+}
+#dlg.parentPage096 #closeDetail095,#dlg.parentPage096 #dialogError:empty{display:none}
+#dlg.parentPage096:not(.sig-full095) #detail{max-width:680px;margin:0 auto}
+#dlg.parentPage096:not(.sig-full095) .parentTop096{
+ position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:calc(5px + env(safe-area-inset-top)) 0 5px;z-index:3;background:white;border-bottom:1px solid #dce2e6;margin-bottom:14px
+}
+#dlg.parentPage096 .parentTop096 h2{font-size:var(--read,1.25rem);color:#00396a;line-height:1.4;margin:0}
+body.student085 #dlg.parentPage096 .parentTop096 button{flex:none;margin:0;padding:6px;min-height:44px;min-width:48px;color:#00396a;background:white;border:none;font-size:1rem}
+#dlg.parentPage096 .parentText{margin:12px 0}
+#dlg.parentPage096 .parentBrief{line-height:1.55;padding:12px}
+#dlg.parentPage096 #sigDrawing095>label{display:block;margin:0 0 8px;color:#00396a;font-weight:600}
+#dlg.parentPage096:not(.sig-full095) #sigArea095{padding-top:16px;margin-top:14px}
+#dlg.parentPage096:not(.sig-full095) #pad{background:#fcfdff;scroll-margin-top:90px}
+#dlg.parentPage096:not(.sig-full095) .sig-submit095 button{margin:0;min-height:56px}
+@media(max-width:360px){body.student085 .flowStep096>span:last-child{gap:0 8px}}
+body.student085 .studentProgress096 .flowStep096{gap:0}
+body.student085 .studentProgress096 .flowMark096{margin-right:12px}
+body.student085 #dlg.parentPage096.sig-full095{position:fixed;inset:0;overscroll-behavior:contain}
+body.student085 #dlg.parentPage096.sig-full095 .sig-context095 strong{margin-right:12px}
+body.student085 #dlg.parentPage096.sig-full095 .sig-toolbar095{gap:0}
+body.student085 #dlg.parentPage096.sig-full095 .sig-toolbar095 button{margin:0 6px 4px 0}
+@media (orientation:landscape) and (max-height:600px){
+ body.student085 #dlg.parentPage096.sig-full095 #sigDrawing095>label{display:none}
+ body.student085 #dlg.parentPage096.sig-full095 #pad{width:min(calc(100% - 2px),max(220px,calc((100vh - 130px)*2.5)))}
+ body.student085 #dlg.parentPage096.sig-full095 .sig-toolbar095 button{padding:6px 9px;font-size:15px}
+}
+#slotTools096[hidden]{display:none!important}
+#slotTools096 .slot096{margin:24px 0 12px;padding:0 12px 12px;min-width:0;border:1px solid #b9cbdc;border-radius:10px;scroll-margin-top:14px}
+.slot096 legend{color:#00396a;font-weight:600;padding:0 6px}
+.slot096 input{display:block;margin-top:6px;width:100%;box-sizing:border-box}
+#slotTools096 #addSlot096{width:100%;color:#00396a;background:#ecf3fa;margin:10px 0 0}
+#slotCount096{font-size:var(--hint,1rem);line-height:1.6;color:#455f77;margin:10px 0}
+#availability{white-space:pre-wrap;overflow-wrap:anywhere}
+body.student085 #list .slotList096{font-size:var(--hint,1rem);line-height:1.65;color:#405365;margin:8px 0;font-variant-numeric:tabular-nums}
+body.student085 #list .status,body.student085 #list .flowHeading096,body.student085 #list .studentmeta085{font-size:var(--hint,1rem)}
+/* 手機簽核沿用同一份清單和授權條件。 */
+body.student085 .studentnav085 button:not(.secondary):hover{color:white;background:#00396a}
+body.student085 .studentnav085 button.secondary:hover{color:#00396a;background:#e4eef8}
+.fieldError7{color:#a42323;display:block;font-size:16px;margin:5px 0 10px}
+#studentFields [aria-invalid=true]{border:2px solid #a42323!important}
+#msg:not(:empty),#dialogError:not(:empty){background:#f1f5fa;border-left:4px solid #00396a;padding:12px;overflow-wrap:anywhere}
+#filters .filterToggle7{display:none}
+@media screen and (max-width:760px){
+ #filters .filterToggle7{display:block;margin:0;width:100%;text-align:left}
+ #filters>label,#filters:not(.expanded7) .grid{display:none}
+ #filters .grid{grid-template-columns:minmax(0,1fr)}
+ #filters input,#filters select{min-width:0;width:100%;font-size:16px}
+ #list .wide{border:none;overflow:visible;background:none}
+ #list .admin-table090,#list .admin-table090 tbody{display:block;width:100%;min-width:0}
+ #list .admin-table090 thead{display:none}
+ #list .admin-table090 tr{display:flex;flex-direction:column;background:white;border:1px solid #d5dfe8;border-radius:12px;padding:16px;margin-bottom:16px}
+ #list .admin-table090 td{display:block;width:100%;min-width:0;max-width:none;border:none;padding:4px 0;white-space:normal;overflow-wrap:anywhere;font-size:16px}
+ #list .admin-table090 td:nth-child(3){order:-1}
+ #list .admin-table090 td:nth-child(3) p{display:none}
+ #list .admin-table090 h3{font-size:20px;line-height:1.4;margin:0 0 5px}
+ #list .admin-table090 .muted{font-size:14px;margin:3px 0}
+ #list .admin-table090 .status{font-size:15px}
+ #list .admin-table090 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:3px 0 8px}
+ #list .admin-table090 .actions090 button{display:block;width:100%;margin:6px 0 0;padding:11px;min-height:48px;font-size:17px;white-space:normal}
+ main,#list,#filters,#form,.grid>*{min-width:0}
+ #who{overflow-wrap:anywhere}
+}
+.caseFields7{margin:12px 0;overflow-wrap:anywhere}
+.caseFields7 dt{color:#00396a;font-weight:600;margin-top:12px}
+.caseFields7 dd{margin:4px 0;white-space:pre-wrap}
+#studentFields #check7{width:100%;margin-top:16px}
+#studentFields .form-actions091{grid-template-columns:1fr}
+#list details{padding:0 10px}
+#list details summary{color:#00396a}
+#form button.metric{margin:0;width:100%;background:white;color:#00396a;white-space:normal}
+#form button.metric[aria-pressed=true],#form button.metric:hover{background:#e7f0fa;border-color:#00396a}
+@media(min-width:1000px){
+ #dlg.review7:not(.sig-full095){width:min(94vw,1160px);max-width:94vw}
+ #dlg.review7:not(.sig-full095) #detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px}
+ #dlg.review7 #detail>*{min-width:0;overflow-wrap:anywhere}
+}
+body.loginOnly97>header,#notice97:empty{display:none!important}
+body.loginOnly97{margin:0;max-width:none;padding:24px 10px;min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;background:#f3f7fa;border-top:5px solid #00396a;position:relative;isolation:isolate}
+body.loginOnly97::before{content:"";position:absolute;left:0;bottom:0;height:25vh;width:100%;pointer-events:none;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='%23e4edf3' d='M0 42L85 72 115 68 203 117 247 107 383 165 498 179 657 218 810 198 982 157 1092 106 1147 118 1280 58 1320 62 1440 12V300H0Z'/%3E%3Cpath fill='%23d3e3ed' d='M0 90L91 130 204 156 298 209 418 220 620 252 805 224 953 217 1074 189 1173 157 1286 140 1374 91 1440 76V300H0Z'/%3E%3Cpath fill='%23bcd3e3' d='M0 175Q300 277 675 277T1440 151V300H0Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+#gate97 .crest97{display:flex;align-items:center;justify-content:center;gap:19px;margin:0 auto 16px}
+#gate97 .crest97:before,#gate97 .crest97:after{content:"";height:1px;background:#c2d1de;width:22%}
+#gate97 .crest97 img{width:80px;height:80px;object-fit:contain}
+#gate97 #title97{color:#00396a;font:700 clamp(17px,5.5vw,29px)/1.48 "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:0;text-align:center;margin:0 0 20px;padding:0;border:0}
+#gate97 #title97 span{display:block;font-size:17px;letter-spacing:.23em;padding-left:.23em;font-weight:500;color:#4a647a;margin-bottom:4px}
+#gate97 #title97:after{content:"";display:block;width:36px;height:3px;background:#bd943e;margin:18px auto 0}
+#gate97 #login97:focus-visible,#gate97 #renew97:focus-visible{outline:3px solid #bd943e;outline-offset:4px}
+#gate97 #login97:after{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 2px 1px 12px}
+body.loginOnly97 #gate97{margin:auto;width:100%;max-width:516px;padding:clamp(24px,6vw,40px) clamp(14px,5vw,42px) 26px;border:1px solid #d6e1ea;border-radius:16px;background:white;box-shadow:0 10px 36px #00396a0e;text-align:center;box-sizing:border-box}
+#gate97 p{margin:0 0 22px;line-height:1.65;font-size:clamp(15px,4.4vw,17px);color:#24384b}
+#gate97 #notice97{color:#933520}
+#gate97 #choose97{color:#00396a;box-sizing:border-box;background:none;margin:4px auto 0;padding:10px 0;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#gate97 #choose97:focus-visible{outline:2px solid #00396a}
+#gate97 #timer97{display:block;margin-top:12px;font-size:14px;color:#415368;font-variant-numeric:tabular-nums}
+#gate97 #login97,#gate97 #renew97{box-sizing:border-box;margin:0;line-height:1.5;min-height:55px}
+#gate97 #login97:hover,#gate97 #renew97:hover{background:#002c52;color:white}
+#gate97{max-width:490px;margin:40px auto;background:white;border:1px solid #d9dfe6;border-radius:12px;padding:24px;color:#24384b;font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+#gate97 a,#gate97 button{display:block;background:#00396a;color:white;border:0;border-radius:8px;text-align:center;text-decoration:none;padding:14px;width:100%;font-size:18px}
+#gate97 strong{color:#00396a;font-weight:600;}
+#gate97 [role=alert]{color:#933520}
+#workspace97[hidden],#gate97[hidden],#gate97 [hidden],#accountLink095[hidden],#out97[hidden]{display:none!important}
+#accountLink095,#out97{border:0;background:none;color:#00396a;padding:8px 4px;font-size:16px;text-decoration:underline}
+#accountLink095:hover,#out97:hover{background:#eff5fa}
+@media(max-width:560px){#gate97{margin:20px 12px;padding:18px}.identity095 #who{width:100%;overflow-wrap:anywhere}}
+.cal-week .cal-chip{height:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.55;padding:8px;text-align:left}
+#issues982:not(:empty),#expiry982:not(:empty){background:#fff5df;color:#774300;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+#availability[data-tone="shared"]{color:#136644;background:#edf8f2;padding:14px}
+#availability[data-tone="blocked"]{color:#9b341b;background:#fff2ed;padding:14px}
+#availability:empty{display:none}
+</style>
+  </head>
+  <body class="loginOnly97"><div style="background:#fff3d6;color:#734000;font-size:15px;text-align:center;padding:5px">LAB 測試站 beta2 · 不寄信 · 文件無通行效力</div>
+    <header><div class="brand090"><img alt="宜蘭高中校徽" src="data:image/webp;base64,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"><div><h1>科學館實驗室課後使用申請系統</h1><span>國立宜蘭高中</span></div><small class="version090" id="appVersion096"></small></div></header>
+    <section id="gate97" aria-labelledby="title97">
+      <div class="crest97"><img alt="宜蘭高中校徽" src="data:image/webp;base64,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"></div>
+      <h1 id="title97"><span>歡迎使用</span>宜蘭高中設備組－帳號驗證系統</h1>
+      <p>請使用宜中校務帳號登入<br><strong>@gapp.ylsh.ilc.edu.tw</strong></p>
+      <p id="notice97" role="alert"></p>
+      <div id="gis98" style="display:flex;justify-content:center"></div><a href="#" id="login97" target="_top" referrerpolicy="no-referrer" hidden>使用 Google 帳號登入</a>
+      <a href="#" id="choose97" target="_top" referrerpolicy="no-referrer" hidden>選擇其他校務帳號</a>
+      <button id="renew97" hidden>重新產生登入連結</button>
+      <small id="timer97" hidden></small>
+    </section>
+    <main id="workspace97" hidden>
+      <div class="identity095"><p id="who"></p><button type="button" id="accountLink095">切換帳號</button><button type="button" id="out97">登出</button><button id="reading096" type="button" class="secondary" aria-pressed="false" onclick="const large=document.body.classList.toggle('large096');this.setAttribute('aria-pressed',large);this.textContent=large?'標準文字':'放大文字'">放大文字</button></div>
+      <div role="alert" id="issues982"></div><div role="status" id="expiry982"></div><p id="msg" role="alert"></p><div id="recover096" hidden></div><div id="progress" role="status" aria-live="polite" hidden></div><nav id="adminNav" class="nav" hidden></nav>
+      <div id="previewBar" hidden></div><div id="form"></div>
+      <section id="filters" hidden><button class="filterToggle7 secondary" aria-expanded="false" onclick="const open=this.parentElement.classList.toggle('expanded7');this.setAttribute('aria-expanded',open);this.textContent=open?'收合篩選條件 ▴':'篩選申請 ▾'">篩選申請 ▾</button><label>篩選申請</label><div class="grid"><select id="statusFilter" onchange="renderList()"><option value="">全部狀態</option><option value="TEACHER">待指導老師</option><option value="待家長及設備組">待家長及設備組</option><option value="待家長">待家長</option><option value="待設備組">待設備組</option><option value="待完成核准">待完成核准</option><option value="APPROVED">已核准（含已結案）</option><option value="CLOSED">已結案</option><option value="PDF_PENDING">已核准，PDF 準備中</option><option value="EXPIRED">已逾期</option><option value="RETURNED">退回</option><option value="CANCELLED">已取消</option></select><input type="date" id="dateFilter" onchange="renderList()"><input id="queryFilter" placeholder="姓名、實驗名稱或場地" oninput="renderList()"></div></section><div id="studentTools081" hidden></div><div id="list"></div>
+    </main>
+    <dialog id="dlg">
+      <p id="dialogBusy095" role="status" aria-live="polite" hidden></p><p id="dialogError" role="alert" style="color:#a33"></p><div id="recoverDialog096" hidden></div><div id="detail"></div>
+      <button id="closeDetail095" class="secondary" onclick="if(!busy&&!pending096)$('dlg').close()">關閉</button>
+    </dialog>
+    <dialog id="pdfDlg07" style="width: min(94vw,900px);max-width:94vw"><h2 id="pdfTitle07">文件預覽</h2><p id="pdfNote07"></p><iframe id="pdfFrame07" title="文件預覽" style="width:100%;height:65vh;border:1px solid #aaa"></iframe><p><a id="pdfOpen07" target="_blank" rel="noopener">另開文件／使用閱讀器列印</a>　<a id="pdfDownload07">下載 PDF</a></p><button class="secondary" onclick="document.getElementById('pdfDlg07').close()">關閉</button></dialog>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+      let D,
+        mode = "single",
+        busy = false, adminTab = "requests", previewRole = null, savedAdmin = null;
+      const status = {
+        TEACHER: "待指導老師",
+        ADMIN: "第二階段簽核",
+        APPROVED: "已核准",
+        RETURNED: "退回",
+        CANCELLED: "已取消",
+        EXPIRED: "已逾期",
+      };
+      let session97="", case97="", exp97;
+      function rpc(name, ...args) {
+        if(!session97)return Promise.reject(Error("請重新登入"));
+        const issued=session97;
+        if (previewRole) return Promise.reject(new Error("預覽模式：禁止連線或修改正式資料"));
+        return new Promise((ok,no)=>{
+          // 逾時只代表瀏覽器沒收到回應；伺服器仍可能完成。忽略晚到的 callback。
+          let settled=false;
+          const finish=(fn,value)=>{if(settled)return;settled=true;clearTimeout(timer);fn(value);};
+          const timer=setTimeout(()=>finish(no,new Error("等候逾時，伺服器可能仍在處理。")),60000);
+          try{post98('api',{session:issued,method:name,args}).then(x=>{
+            if(issued!==session97)return finish(no,Error("已切換帳號"));
+            finish(ok,x);
+          },e=>{
+            if(issued===session97 && /AUTH_EXPIRED|ACCOUNT095/.test(String(e?.message||e)))expire97();
+            finish(no,e);
+          });}
+catch(e){finish(no,e);}
+        });
+      }
+      let pending096=null,submitToken096="";
+      function token096(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");}
+      function recoveryPanel096(message,missing=false){
+        const target=$($("dlg").open?"recoverDialog096":"recover096"),other=$($("dlg").open?"recover096":"recoverDialog096");
+        other.hidden=true;target.hidden=false;
+        target.innerHTML='<p>'+esc(message)+'</p><button onclick="act(checkPending096)">重新查詢狀態</button> <button class="secondary" onclick="act(retryPending096)">以原資料重試</button>'+ (missing? ' <button class="secondary" onclick="editPending096()">返回修改</button>':'');
+      }
+      function clearPending096(){pending096=null;for(const id of ["recover096","recoverDialog096"])$(id).hidden=true;}
+      function editPending096(){if(busy||!pending096)return;clearPending096();document.querySelectorAll("#studentFields input,#studentFields textarea,#studentFields select,#detail input,#detail textarea,#detail select").forEach(el=>el.disabled=false);$("msg").textContent="可修改原資料；如原送件稍後完成，系統會以相同識別碼阻擋重複申請。";}
+      async function donePending096(result,checked=false){
+        const op=pending096;clearPending096();
+        if(op.kind==="submit"){if(result?.state!=="different")draft7("clear");submitToken096="";studentTab085="mine";}
+        if($("dlg").open)$("dlg").close();
+        let message=op.kind==="submit"?"申請已送出："+(checked?result.id:result)+"，請留意校務信箱。":op.kind==="parent"?"本次簽署已儲存。謝謝您，請將手機交還學生。":"本次簽署已儲存。";
+        if(checked&&result.state==="different")message="已有其他簽署或不同內容的案件，未確認本次操作成功；請查看最新狀態。";
+        if(checked&&result.state==="recovery")message="簽署已存證，但案件流程尚未推進；請依畫面接續既有簽核，或洽設備組，不必重新簽名。";
+        if(checked&&result.status&&result.status!=="ADMIN")message+=" 目前："+caseLabel096({status:result.status,pdf:result.pdfReady});
+        try{await load();}catch(e){message+=" 已知操作結果已保留，清單重新讀取失敗，請稍後重新整理。";}
+        $("msg").textContent=message;
+      }
+      async function checkPending096(rejected=""){
+        const op=pending096;if(!op)return;
+        try{
+          const r=await rpc("operationStatus096",op.kind,op.id,op.token,op.input||null);
+          if(r.state==="recorded"||r.state==="recovery"||r.state==="different"){await donePending096(r,true);return;}
+          if(r.state==="missing"&&typeof rejected==="string"&&rejected&&!/等候逾時|network|offline|failed to fetch|connection|timed? ?out|斷線|網路|連線|transport/i.test(rejected)){
+            clearPending096();
+            $($("dlg").open?"dialogError":"msg").textContent=rejected;
+            return;
+          }
+          recoveryPanel096("暫未查到這次操作的紀錄；原資料仍在。可以重新查詢、以原資料重試，或返回修改。",true);
+        }catch(e){recoveryPanel096("暫時無法確認結果："+(e.message||String(e))+"。請勿重複建立申請。");}
+      }
+      async function retryPending096(){
+        const op=pending096;if(!op)return;
+        try{const r=await rpc(op.rpc,...op.args);await donePending096(r);}
+        catch(e){$("dialogError").textContent=e.message||String(e);$("msg").textContent=e.message||String(e);await checkPending096(e.message||String(e));}
+      }
+      async function startPending096(op){
+        if(pending096){await checkPending096();return;}
+        pending096=op;document.querySelectorAll("#studentFields input,#studentFields textarea,#studentFields select,#detail input,#detail textarea,#detail select").forEach(el=>el.disabled=true);await retryPending096();
+      }
+      async function act(fn, message = "正在處理，請勿重複送出…") {
+        if (busy) return;
+        if(pending096&&fn!==checkPending096&&fn!==retryPending096){await act(checkPending096);return;}
+        busy = true;
+        $("progress").hidden=false; $("progress").textContent=message;
+        if($("dlg").open){$("dialogBusy095").textContent=message;$("dialogBusy095").hidden=false;}
+        const disabledBefore=new Set([...document.querySelectorAll("button")].filter(b=>b.disabled));
+        document.querySelectorAll("button").forEach((b) => (b.disabled = true));
+        $("msg").textContent = ""; $("dialogError").textContent = "";
+        try {
+          await fn();
+        } catch (e) {
+          $("msg").textContent = e.message || String(e); $("dialogError").textContent = e.message || String(e);
+          if($("dlg").open)$("dialogError").scrollIntoView({block:"nearest"});
+        } finally {
+          busy = false; $("progress").hidden=true;$("dialogBusy095").hidden=true;
+          document.querySelectorAll("button").forEach((b) => (b.disabled = disabledBefore.has(b)));
+          updatePadTools095();
+          document.querySelectorAll("#studentFields input,#studentFields textarea,#studentFields select,#detail input,#detail textarea,#detail select").forEach(el=>el.disabled=!!pending096);
+          const alert=$($("dlg").open?"dialogError":"msg");
+          const panel=$($("dlg").open?"recoverDialog096":"recover096");
+          if(!panel.hidden)showResult7(panel);
+          else if(alert.textContent)showResult7(alert);
+        }
+      }
+      function lab(id) {
+        return D.labs.find((x) => x.id === id)?.name || id;
+      }
+      function roleLabel090(role){return ({student:"學生",teacher:"指導老師",admin:"設備組長",manager:"科學館館長",guard:"守衛室"})[role]||role;}
+      function isClosed096(a){return a.status==="APPROVED"&&!!a.pdf;}
+      function caseLabel096(a){
+        if(a.status==="ADMIN"){
+          if(a.adminDone)return Number(a.parentDone)>0?"待完成核准":"待家長";
+          return Number(a.parentDone)>0?"待設備組":"待家長及設備組";
+        }
+        return isClosed096(a)?"已結案":a.status==="APPROVED"?"已核准，PDF 準備中":status[a.status]||a.status;}
+      function tone090(a){return ["RETURNED","CANCELLED","EXPIRED"].includes(a.status)?"stop":isClosed096(a)?"approved":"pending";}
+      function teacher(id) {
+        return D.teachers.find((x) => x.email === id)?.name || id;
+      }
+      async function load(){
+        const boot=await rpc("boot095");
+        $("appVersion096").textContent="v"+boot.data.version;
+        D=boot.data;
+        $("issues982").textContent=[D.invalidRows?.length?"資料異常，請設備組核對申請單："+D.invalidRows.join("、"):"",D.mailWarning?"測試通知未完成，請稍後重新載入。":""].filter(Boolean).join("　");
+        document.body.classList.toggle("student085",D.u.role==="student");
+        showIdentity095();
+        $("filters").hidden=false;
+        if(D.u.role==="student"&&(!D.u.name||!D.u.classNo)){ $("filters").hidden=true;$("list").innerHTML="";$("studentTools081").hidden=true;$("form").innerHTML=studentProfile083();return;}
+        if(D.u.role==="admin") { renderAdmin(); } else { $("adminNav").hidden=true; renderForm(); configureStudent081(); renderList(); } if(D.u.role==="admin")configureStudent081();
+        readLocation7();
+      }
+      function showIdentity095(){
+        $("who").textContent=[D.u.name,roleLabel090(D.u.role),D.u.email].filter(Boolean).join(" ｜ ");
+        $("out97").hidden=$("accountLink095").hidden=!!previewRole;
+      }
+      function studentProfile083(){return `<section><h2>學生基本資料</h2><p>校務帳號：${esc(D.u.email)}。首次使用請填寫真實姓名及班級座號（例如20501），日後升班可自行更新。</p><label for="studentName083">姓名<span class="required087" aria-label="必填">*</span></label><input id="studentName083" maxlength="80" value="${esc(D.u.name)}"><label for="studentClass083">班級座號（五碼）<span class="required087" aria-label="必填">*</span></label><input id="studentClass083" maxlength="5" inputmode="numeric" value="${esc(D.u.classNo)}"><button onclick="act(async()=>{await rpc('saveStudentProfile083',$('studentName083').value,$('studentClass083').value);await load()})">儲存並繼續</button></section>`;}
+      function settingsPanel(){act(async()=>{const a=await rpc("adminSettings");$("settingsPanel").innerHTML=`<h3>帳號自動辨識</h3><p>限本校 @gapp.ylsh.ilc.edu.tw 帳號。學生帳號為 s 加六位數字（例如 s001234），免匯入教師名冊。教師須先列入名冊，帳號可用 s 開頭。t141 為設備組長，t142 為館長。</p><h3>批次匯入教師</h3><p>從 Excel 複製兩欄（帳號、姓名，不含標題），可用 t001 或完整校務信箱。已存在教師將更新姓名，固定職務帳號會略過。</p><textarea id="usersImport" rows="5"></textarea><button onclick="act(async()=>{const r=await rpc('importTeachers083',$('usersImport').value);alert('新增 '+r.added+'、更新 '+r.updated+'、略過 '+r.skipped);await load()})">匯入教師</button><p>現有資料筆數：${a.users.length}</p><h3>場地開關</h3>${a.labs.map((l,i)=>`<p>${esc(l.name)}　<button data-lab="${esc(l.id)}" data-active="${!l.active}" onclick="toggleLab(this)">${l.active?'停用':'啟用'}</button></p>`).join('')}<h3>守衛室設定（選用）</h3><p>目前採紙本繳交，不必部署守衛室網站。</p><label>守衛名單 ID</label><input readonly value="${esc(a.guardDb)}"><label>守衛室正式網址</label><input id="guardUrl" value="${esc(a.guardUrl)}"><button onclick="act(async()=>{await rpc('setGuardUrl',$('guardUrl').value);alert('已儲存')})">儲存網址</button><p><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/${esc(a.db)}/edit">主資料庫</a>　<a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/${esc(a.folder)}">存證資料夾</a></p>`;});}
+      function toggleLab(b){act(async()=>{await rpc('setLabActive',b.dataset.lab,b.dataset.active==='true');await load();});}
+      function checkHealth(){act(async()=>{const h=await rpc('healthCheck');$('health').textContent='主資料庫：正常\n守衛名單：'+(h.guardFresh?'同步正常':'需檢查')+'\n最後同步：'+h.guardSync+'\n職章：'+(h.stampCustom?'自訂':'測試用')+'\n登入：'+h.identity;});}
+      function selectAdmin(tab){ if(busy)return; adminTab=tab; renderAdmin(); }
+      function renderAdmin(){
+        document.body.dataset.role090="admin";
+        $("list").hidden=false;
+        const tabs=[["requests","申請簽核"],["calendar","場地總覽"],["guard","今日核准名單"],["settings","系統設定"]];
+        $("adminNav").hidden=false; $("adminNav").innerHTML=tabs.map(([id,label])=>`<button class="${(adminTab===id||id==="settings"&&["stamp","preview","health"].includes(adminTab))?'selected':''}" onclick="selectAdmin('${id}')">${label}</button>`).join('');
+        $("filters").hidden=adminTab!=="requests"; $("form").innerHTML=""; $("list").innerHTML="";
+        if(adminTab==="preview"){ renderPreviewMenu(); } else if(adminTab==="requests"){
+          const metrics=[["mine","待我簽核"],["teacher","待指導老師"],["today","今日核准場次（按案計）"],["pdf","待補產文件"],["all","全部申請"]];
+          $("form").innerHTML=`<section><h2>行政管理中心</h2><div class="grid">${metrics.map(([k,label])=>'<button class="metric" data-metric="'+k+'" aria-pressed="'+(metric7===k)+'" onclick="changeMetric7(this.dataset.metric)">'+label+'<strong>'+D.apps.filter(a=>metricMatch7(a,k)).length+'</strong></button>').join("")}</div><button class="secondary" onclick="act(load)">重新整理</button><button class="secondary" onclick="blankForm07()">空白紙本備援</button></section>`;
+          renderList();
+        } else if(adminTab==='stamp') { $("form").innerHTML = `<section><h2>電子職章管理</h2><p>測試用章僅供預覽，不可用於正式核准。請上傳正式職章，或以手寫方式簽核。替換後僅影響新簽核，歷史文件不變。</p><img id="stampPreview" alt="職章預覽" style="max-width:180px;max-height:110px"><p id="stampLabel"></p><input id="stampFile" type="file" accept="image/png"><button onclick="uploadStamp()">儲存新職章</button><hr><h3>職章版面設定</h3><label>最大寬度（px）</label><input id="stampWidth07" type="range" min="60" max="180" value="120" oninput="previewStamp07()"><span id="stampWidthText07"></span><label>欄位內位置</label><select id="stampAlign07" onchange="previewStamp07()"><option value="LEFT">靠左</option><option value="CENTER" selected>置中</option><option value="RIGHT">靠右</option></select><div id="stampLayout07" style="background:white;border:1px solid #bbb;padding:12px"><img id="stampLayoutImage07" alt="排版預覽" style="max-height:61px;object-fit:contain"><div style="font-size:12px">核准時間：簽署時由伺服器產生</div></div><button onclick="saveStampStyleUI07()">儲存版面設定</button></section>`; rpc("getAdminStamp").then(x=>{ if(!$("stampPreview"))return; $("stampPreview").src=x.data; $("stampLabel").textContent=x.sample?"目前：測試用章":"目前：自訂職章";$("stampLayoutImage07").src=x.data;rpc("getStampStyle07").then(y=>{if(!$("stampWidth07"))return;$("stampWidth07").value=y.width;$("stampAlign07").value=y.align;previewStamp07()}).catch(e=>$("msg").textContent=e.message); }).catch(e=>{$("msg").textContent=e.message;}); }
+        else if(adminTab==='settings') {$("form").innerHTML=`<section><h2>系統設定</h2><button onclick="selectAdmin('preview')">身分預覽</button><button onclick="selectAdmin('stamp')">電子職章</button><button onclick="selectAdmin('health')">系統健康檢查</button><button onclick="settingsPanel()">載入帳號、場地與守衛室設定</button><div id="settingsPanel"></div></section>`;}
+        else if(adminTab==='health') {$("form").innerHTML=`<section><h2>系統健康檢查</h2><p class="muted">檢查目前資料庫、守衛同步及帳號；不會重新初始化。</p><button onclick="checkHealth()">開始檢查</button><pre id="health"></pre></section>`;}
+        else if(adminTab==='calendar'){ $("form").innerHTML=calendarShell(); loadCalendar(); }
+        else {$("form").innerHTML=`<section><h2>${adminTab==='guard'?'今日核准名單':'場地使用總覽'}</h2>${adminTab==='calendar'?`<label>查詢日期</label><input type="date" id="overviewDate" value="${esc(D.today)}" onchange="renderOverview()">`:''}<button class="secondary" onclick="act(load)">重新整理</button>${adminTab==='guard'?'<button class="secondary" onclick="printGuard()">列印名單</button>':''}<div id="overview"></div></section>`;renderOverview();}
+      }
+
+      function renderPreviewMenu(){
+        $("form").innerHTML=`<section><h2>身分預覽</h2><p>使用虛構資料體驗各角色；不會變更帳號權限、寄信、預約或儲存簽名。</p><div class="grid">${[["student","學生申請"],["teacher","教師簽核"],["manager","館長總覽"],["guard","守衛室名單"]].map(([r,n])=>`<button onclick="enterPreview('${r}')">${n}</button>`).join('')}</div><p class="muted">可在學生預覽中試用家長簽名。守衛室為名單示意，不代表獨立網站已部署。</p></section>`;
+      }
+      function enterPreview(role){
+        if(busy || previewRole || D.u.role!=="admin" || !["student","teacher","manager","guard"].includes(role))return;
+        savedAdmin=D; previewRole=role;
+        const names={student:"示範學生",teacher:"示範教師",manager:"示範館長",guard:"示範守衛"};
+        const labs=["化學實驗室（一）","化學實驗室（二）","物理實驗室（一）","物理實驗室（二）","地球科學實驗室","生物實驗室"].map((name,i)=>({id:"DEMO-"+i,name}));
+        const u={name:names[role],role,email:role+"@example.invalid",classNo:"20501"};
+        const a={id:"DEMO-001",email:"student@example.invalid",name:"示範學生",classNo:"20501",lab:labs[0].id,teacher:"teacher@example.invalid",title:"示範科展研究",description:"水質觀察（虛構資料）",members:"",sessions:JSON.stringify([{date:savedAdmin.today,start:"17:00",end:"19:00"}]),status:role==="guard"?"APPROVED":"TEACHER",reason:"",pdf:""};
+        D={u,labs,teachers:[{name:"示範教師",email:"teacher@example.invalid"}],apps:[a],today:savedAdmin.today,earliestDate:savedAdmin.today};
+        $("adminNav").hidden=true; $("who").textContent=names[role]+" ｜ 預覽"; $("accountLink095").hidden=true;$("out97").hidden=true;
+        $("previewBar").hidden=false; $("previewBar").innerHTML='<strong>身分預覽｜虛構資料・不會送出</strong><br><button onclick="exitPreview()">返回設備組長管理中心</button>';
+        $("msg").textContent=""; $("form").innerHTML=""; $("list").innerHTML="";
+        ["statusFilter","dateFilter","queryFilter"].forEach(id=>$(id).value="");
+        $("filters").hidden=role==="guard";
+        if(role==="student"){studentTab085="new";a.parentRequired=1;a.parentDone=0;a.parentDevice=true;a.adminDone=false;a.status="ADMIN";a.teacherSignedAt=new Date().toISOString();a.created=a.teacherSignedAt;}
+        if(role==="guard"){document.body.dataset.role090="guard";$("form").innerHTML='<section><h2>今日核准名單（守衛室示意）</h2><p>僅顯示已核准名單，學生須向守衛室繳交紙本；本畫面僅供行政預覽。</p><div id="overview"></div></section>';adminTab="guard";renderOverview();adminTab="preview";configureStudent081();}else{renderForm();configureStudent081();renderList();}
+      }
+      function exitPreview(){
+        if(!previewRole || busy)return;
+        document.body.classList.remove("student085");
+        if($("dlg").open)$("dlg").close(); $("detail").innerHTML="";
+        calSeq++;calData=null;D=savedAdmin;savedAdmin=null;previewRole=null;adminTab="preview";
+        $("previewBar").hidden=true;$("previewBar").innerHTML="";$("msg").textContent="";
+        showIdentity095();renderAdmin();configureStudent081();
+      }
+
+      let calSeq=0, calData=null;
+      function calDateAdd(date,n){const d=new Date(date+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+      function calMonday(date){const d=new Date(date+'T00:00:00Z');return calDateAdd(date,-((d.getUTCDay()+6)%7));}
+      function calendarShell(){return `<section id="calSection"><h2>每週場地行事曆</h2><div class="cal-tools"><button class="secondary" onclick="calMove(-1)">上一週</button><input aria-label="查詢日期" type="date" id="calDate" value="${esc(D.today)}" onchange="loadCalendar()"><button class="secondary" onclick="calMove(1)">下一週</button><button class="secondary" onclick="$('calDate').value=D.today;loadCalendar()">本週</button><button class="secondary" onclick="loadCalendar()">重新整理</button>${['admin','manager'].includes(D.u.role)?'<button class="secondary" onclick="printCalendar()">列印總覽</button>':''}</div><div class="cal-legend"><span><i class="cal-dot approved"></i>已核准</span><span><i class="cal-dot pending"></i>待簽核（暫留）</span><span><i class="cal-dot disabled"></i>場地停用</span></div><div id="calContent" aria-live="polite"></div><p class="cal-note">手機可左右滑動查看完整一週。空白僅表示未有有效預約，不代表已取得使用許可。正式送件及核准仍由後端檢查衝突。</p></section>`;}
+      function calMove(n){$('calDate').value=calDateAdd($('calDate').value||D.today,n*7);loadCalendar();}
+      async function loadCalendar(){const el=$('calContent');if(!el)return;const seq=++calSeq, date=$('calDate').value||D.today, start=calMonday(date), end=calDateAdd(start,6);calData=null;el.textContent='正在讀取場地資料…';try{let data;if(previewRole){data={labs:D.labs.map(l=>({...l,active:true})),entries:D.apps.flatMap(a=>JSON.parse(a.sessions).filter(s=>s.date>=start&&s.date<=end).map(s=>({...s,lab:a.lab,status:a.status,title:previewRole==='manager'?a.title:'',id:previewRole==='manager'?a.id:''})))};}else{data=await rpc('calendarOverview',start,end);}if(seq!==calSeq||$('calContent')!==el)return;calData={...data,start,end,date,mode:'week'};drawCalendar();}catch(e){if(seq===calSeq&&$('calContent')===el)el.textContent='讀取失敗：'+(e.message||String(e))+'。請確認已更新 Code.gs。';}}
+      function calEvent(e,cls='',style=''){
+        const idx=calData.entries.indexOf(e), count=e.count||1;
+        const label=count>1?'共 '+count+' 組使用':e.title||'1 組使用';
+        const state=count>1?(e.approved===count?'全部已核准':e.approved+' 組核准，'+(count-e.approved)+' 組待簽核'):(e.status==='APPROVED'?'已核准':'待簽核');
+        const head=e.start+'–'+e.end;
+        return `<button type="button" class="${cls} ${e.status==='APPROVED'?'approved':'pending'}" style="${style}" onclick="calDetail(${idx})"><b>${esc(head)}</b><br>${esc(e.teacherName||'')}<br>${esc(label)}<br><small>${esc(state)}</small></button>`;
+      }
+      function calDetail(i){
+        const e=calData?.entries[i];if(!e)return;
+        const j=e.id?D.apps.findIndex(a=>a.id===e.id):-1;
+        if(j>=0){openDetail(j);return;}
+        const list=(e.cases||[]).map(x=>{
+          const index=D.apps.findIndex(a=>a.id===x.id);
+          return index<0?'':`<button type="button" class="secondary" style="display:block;width:100%;margin-top:10px;white-space:normal" onclick="$('dlg').close();openDetail(${index})">${esc([x.name,x.title,caseLabel096(D.apps[index])].filter(Boolean).join(' · '))}</button>`;
+        }).join('');
+        $('detail').innerHTML=`<h2>${esc(lab(e.lab))}</h2><p>${esc(e.date+' '+e.start+'–'+e.end)}</p><p>${esc(e.teacherName||'')} · 共 ${e.count||1} 組使用</p>`+(list?'<h3>可查看的申請單</h3>'+list:'');
+        $('dialogError').textContent='';$('dlg').showModal();
+      }
+      function drawCalendar(){const c=calData;if(!c||!$('calContent'))return;const all=c.entries, labs=c.labs, day=c.date, head=`<p><strong>${esc(c.start)}${c.end!==c.start?' 至 '+esc(c.end):''}</strong> · ${all.length} 個時段${previewRole?'（虛構資料）':''}</p>`;const dates=Array.from({length:7},(_,i)=>calDateAdd(c.start,i));const body=`<div class="cal-scroll"><table class="cal-week"><thead><tr><th>實驗室</th>${dates.map((d,i)=>`<th>${d.slice(5)}（${'一二三四五六日'[i]}）</th>`).join('')}</tr></thead><tbody>${labs.map(l=>`<tr><th>${esc(l.name)}${l.active?'':'<br>停用'}</th>${dates.map(d=>`<td>${all.filter(e=>e.lab===l.id&&e.date===d).map(e=>calEvent(e,'cal-chip')).join('')||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; $('calContent').innerHTML=head+(c.blocked?.length?'<p role="alert">以下場地資料異常，請洽設備組：'+esc(c.blocked.map(lab).join('、'))+'</p>':'')+body;}
+      function printCalendar(){if(!calData)return;document.body.classList.add('cal-print');try{window.print();}finally{document.body.classList.remove('cal-print');}}
+
+      function printGuard(){document.body.classList.add("guard-print");try{window.print();}finally{document.body.classList.remove("guard-print");}}
+      function renderOverview(){
+        const date=$('overviewDate')?.value||D.today, guard=adminTab==='guard';
+        const entries=D.apps.filter(a=>guard?a.status==='APPROVED':['APPROVED','ADMIN','TEACHER'].includes(a.status)).flatMap(a=>JSON.parse(a.sessions).filter(s=>s.date===date).map(s=>({a,s}))).sort((x,y)=>x.s.start.localeCompare(y.s.start));
+        const ids=[...new Set([...D.labs.map(l=>l.id),...entries.map(x=>x.a.lab)])];
+        $('overview').innerHTML=`<p>${esc(date)} · ${entries.length} 個時段</p>`+(guard?(entries.length?`<div class="wide"><table><thead><tr><th>場地</th><th>時間</th><th>核准人員</th><th>教師</th></tr></thead><tbody>${entries.map(({a,s})=>`<tr><td>${esc(lab(a.lab))}</td><td>${esc(s.start)}–${esc(s.end)}</td><td style="white-space:pre-wrap">${esc(a.classNo+' '+a.name+'\n'+a.members)}</td><td>${esc(teacher(a.teacher))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">今日尚無核准申請</p>') : ids.map(id=>`<article><h3>${esc(lab(id))}</h3>${entries.filter(x=>x.a.lab===id).map(({a,s})=>`<p>${esc(s.start)}–${esc(s.end)}　${esc(a.title)}　<span class="status">${esc(status[a.status])}</span></p>`).join('')||'<p class="muted">本日無預約</p>'}</article>`).join(''));
+      }
+      let studentTab085="new";
+      function studentTabSwitch085(tab,local=false){if(pending096){act(checkPending096);return;}studentTab085=tab;const isNew=tab==="new";$("studentFields").hidden=!isNew;$("studentCalendar085").hidden=!isNew;$("studentTools081").hidden=isNew;$("list").hidden=isNew;$("filters").hidden=true;$("new085").className=isNew?"":"secondary";$("mine085").className=isNew?"secondary":"";if(!isNew&&!previewRole&&!busy&&!local)refreshStudent085();}
+      const draftFields7=["title","description","equipment087","remarks087"];
+      function draft7(action){
+        if(previewRole||D?.u.role!=="student")return;
+        try{
+          const key="ylhs.lab098.beta.draft."+D.u.email;
+          if(action==="clear")sessionStorage.removeItem(key);
+          if(action==="save"){
+            const data={};for(const id of draftFields7)data[id]=$(id).value;
+            sessionStorage.setItem(key,JSON.stringify(data));
+          }
+          if(action==="read"){
+            const data=JSON.parse(sessionStorage.getItem(key)||"{}");
+            for(const id of draftFields7)if(typeof data[id]==="string")$(id).value=data[id].slice(0,$(id).maxLength);
+          }
+        }catch(e){/* 瀏覽器可能封鎖儲存空間，仍可繼續填寫。 */}
+      }
+      function reapply7(i){
+        const a=D.apps[i];
+        if(busy||pending096||D.u.role!=="student"||a?.email!==D.u.email||!["EXPIRED","RETURNED","CANCELLED"].includes(a.status))return;
+        if(draftFields7.some(id=>$(id).value.trim())&&!confirm("以這筆申請取代目前未送出的草稿？"))return;
+        submitToken096="";studentTab085="new";renderForm();studentTabSwitch085("new");
+        $("lab").value=a.lab;$("teacher").value=a.teacher;
+        $("title").value=a.title;$("description").value=a.description;
+        $("equipment087").value=a.equipment||"";$("remarks087").value=a.remarks||"";
+        const now=new Date(Date.now()+8*3600000).toISOString().slice(0,16);
+        const future=JSON.parse(a.sessions).filter(t=>t.date>=D.today&&t.date+"T"+t.start>now);
+        $("day").value="";$("consent").checked=false;
+        future.forEach((t,j)=>{
+          if(!j){$("day").value=t.date;$("start").value=t.start;$("end").value=t.end;return;}
+          addSlot096();
+          const fields=$("extraSlots096").lastElementChild.querySelectorAll("input");
+          [t.date,t.start,t.end].forEach((x,k)=>fields[k].value=x);
+        });
+        draft7("save");
+        $("msg").textContent="已帶入申請資料，請確認場地、時段與老師，並重新勾選使用規定。";
+        showResult7($("msg"));
+      }
+      function caseFields7(a){
+        const rows=[["申請編號",a.id],["申請學生",a.classNo+" "+a.name],["實驗室",lab(a.lab)],["指導老師",teacher(a.teacher)],
+          ["使用時段",JSON.parse(a.sessions).map(s=>s.date+" "+s.start+"–"+s.end).join("\n")],
+          ["實驗內容",a.description],["借用器材及藥品",a.equipment||"無"],["備註",a.remarks||"無"],
+          ["目前狀態",caseLabel096(a)],["原因",a.reason]];
+        return '<div class="sig-hide095"><h2>'+esc(a.title)+'</h2><dl class="caseFields7">'+rows.filter(r=>r[1]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl></div>';
+      }
+      let metric7="mine",located7=false;
+      function metricMatch7(a,key){
+        if(key==="mine")return canSign(a);
+        if(key==="teacher")return a.status==="TEACHER";
+        if(key==="today")return a.status==="APPROVED"&&JSON.parse(a.sessions).some(t=>t.date===D.today);
+        if(key==="pdf")return a.status==="APPROVED"&&!a.pdf;
+        return true;
+      }
+      function changeMetric7(key){
+        metric7=key;
+        for(const id of ["statusFilter","dateFilter","queryFilter"])$(id).value="";
+        for(const b of document.querySelectorAll("[data-metric]"))b.setAttribute("aria-pressed",String(b.dataset.metric===key));
+        renderList();
+      }
+      function locate7(id){
+        if(!id||previewRole||!D||pending096||$("dlg").open)return;
+        const i=D.apps.findIndex(a=>a.id===id);
+        if(i<0)return;
+        if(D.u.role==="student"){
+          if(!$("studentFields"))return;
+          studentTabSwitch085("mine",true);
+        }
+        if(D.u.role==="admin"){adminTab="requests";metric7="all";renderAdmin();}
+        openDetail(i);
+      }
+      function readLocation7(){
+        if(located7||previewRole)return;
+        located7=true;
+        if(case97)locate7(case97);
+      }
+      function renderForm() {
+        document.body.dataset.role090=D.u.role;
+        document.body.classList.toggle("student085",D.u.role==="student");
+        $("list").hidden=false;
+        if (D.u.role !== "student") { $("form").innerHTML=calendarShell(); loadCalendar(); return; }
+        $("form").innerHTML =
+          `<details><summary>申請流程與列印說明</summary><p class="systemIntro096">本系統供學生申請課後使用科學館實驗室。指導老師核准後，請一位家長簽名並由設備組審核；簽核完成後，下載通行聯 PDF，以 A4 單面列印全部頁面。有虛線時請沿線裁切，上聯自行留存、下聯交給守衛室。測試通知會記錄在 TestMail。</p></details><div class="studentnav085"><button id="new085" onclick="studentTabSwitch085('new')">新增申請</button><button id="mine085" class="secondary" onclick="studentTabSwitch085('mine')">我的申請單</button></div><div id="studentCalendar085"><details><summary onclick="if(!this.parentNode.open)loadCalendar()">查詢每週場地行事曆</summary>`+calendarShell()+`</details><button class="secondary" onclick="if(!previewRole&&!pending096){$('form').innerHTML=studentProfile083();$('list').hidden=true;$('studentTools081').hidden=true}">更新基本資料</button></div><section id="studentFields"><h2>實驗室使用申請</h2><p class="paper-intro091">請往下依序填寫，紅色星號為必填。送出後可到「我的申請單」查詢。</p><h3 class="form-heading091 first">01　場地、指導老師與時段</h3><label for="lab">實驗室<span class="required087" aria-label="必填">*</span></label><select id="lab">${D.labs.filter(x=>x.active!==false).map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select><label for="teacher">指導老師<span class="required087" aria-label="必填">*</span></label><select id="teacher"><option value="">請選擇</option>${D.teachers.map((x) => `<option value="${esc(x.email)}">${esc(x.name)}</option>`).join("")}</select><p class="muted">同一指導老師可在同一時段指導多組。各組需分別送件及簽核。</p><label for="mode">日期模式<span class="required087" aria-label="必填">*</span></label><select id="mode" onchange="datesUI()"><option value="single">單次或多個時段</option><option value="multiple">多日期（相同時間）</option><option value="repeat">每週固定日期</option></select><div id="dates"></div><div class="studentrow085"><div><label for="start">開始時間<span class="required087" aria-label="必填">*</span></label><input type="time" id="start" value="17:00"></div><div><label for="end">結束時間<span class="required087" aria-label="必填">*</span></label><input type="time" id="end" value="19:00"></div></div><div id="slotTools096"><div id="extraSlots096"></div><button type="button" id="addSlot096" class="secondary" onclick="addSlot096()">＋ 新增時段</button><p id="slotCount096" aria-live="polite"></p></div><button id="check7" class="secondary" onclick="checkAvailability()">檢查場地</button><pre id="availability" role="status"></pre><h3 class="form-heading091">02　實驗資料</h3><label for="title">實驗名稱<span class="required087" aria-label="必填">*</span></label><input id="title" enterkeyhint="next" maxlength="100"><label for="description">實驗內容<span class="required087" aria-label="必填">*</span></label><textarea id="description" rows="3" maxlength="2000"></textarea><label for="equipment087">借用器材及藥品<span class="required087" aria-label="必填">*</span></label><textarea id="equipment087" rows="2" maxlength="500" placeholder="無則填無"></textarea><label>備註（選填）</label><textarea id="remarks087" rows="2" maxlength="300"></textarea><label><input type="checkbox" id="consent"> 我已閱讀並同意遵守<a href="https://docs.google.com/document/d/1TpMgctUfnScff_yeCtKGlDgm7MCKrum9/edit?usp=drive_link&amp;ouid=100779265245556450926&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">科學館使用規定（另開分頁）</a>。<span class="required087" aria-label="必填">*</span></label><div class="form-actions091"><button class="studentprimary085" onclick="send()">送出申請</button></div></section>`;
+        datesUI();
+        draft7("read");
+        $("studentFields").addEventListener("input",e=>{if(draftFields7.includes(e.target.id))draft7("save")});
+      }
+      function datesUI() {
+        const tools=$("slotTools096");
+        if(mode==="single" && $("extraSlots096").children.length && $("mode").value!=="single"){
+          if(!confirm("切換日期模式會清除已新增的時段。確定切換？")){$("mode").value=mode;return;}
+          $("extraSlots096").replaceChildren();
+        }
+        mode = $("mode").value;
+        tools.hidden=mode!=="single";
+        $("studentFields").oninput=()=>{$("availability").textContent=""};
+        refreshSlots096();
+        $("dates").innerHTML =
+          mode === "multiple"
+            ? `<label>使用日期<span class="required087" aria-label="必填">*</span></label><div id="days"></div><button class="secondary" onclick="addDay()">新增日期</button>`
+            : mode === "repeat"
+              ? `<label for="day">起始日期（每週同一天）<span class="required087" aria-label="必填">*</span></label><input type="date" id="day" min="${esc(D.today)}" value="${esc(D.today)}"><label for="last">結束日期<span class="required087" aria-label="必填">*</span></label><input type="date" id="last" min="${esc(D.today)}" value="${esc(D.today)}">`
+              : `<label for="day">使用日期<span class="required087" aria-label="必填">*</span></label><input type="date" id="day" min="${esc(D.today)}" value="${esc(D.today)}">`;
+        if (mode === "multiple") addDay();
+      }
+      function addDay() {
+        let d = document.createElement("input");
+        d.type = "date";
+        d.setAttribute("aria-label","使用日期");
+        d.min = D.today;
+        d.value = d.min;
+        const row=document.createElement("div");
+        const remove=document.createElement("button"); remove.textContent="移除日期"; remove.className="secondary";
+        remove.onclick=()=>row.remove(); row.append(d,remove); $("days").append(row);
+      }
+      function refreshSlots096(){
+        const rows=[...$("extraSlots096").children];
+        rows.forEach((row,i)=>row.querySelector("legend").textContent="時段 "+(i+2));
+        $("addSlot096").disabled=rows.length>=89;
+        $("slotCount096").textContent="共 "+(rows.length+1)+" 個時段，合併為一張申請單。老師與家長各簽一次。";
+        $("availability").textContent="";
+      }
+      function addSlot096(){
+        const list=$("extraSlots096");
+        if(list.children.length>=89)return;
+        const prev=list.lastElementChild;
+        const row=document.createElement("fieldset");
+        row.className="slot096";
+        row.innerHTML='<legend></legend>'+["使用日期","開始時間","結束時間"].map((name,i)=>'<label>'+name+'<span class="required087" aria-label="必填">*</span><input type="'+(i?"time":"date")+'"></label>').join("")+'<button type="button" class="secondary">移除此時段</button>';
+        const [date,start,end]=row.querySelectorAll("input");
+        date.min=D.today;
+        const last=prev?[...prev.querySelectorAll("input")]:[$("day"),$("start"),$("end")];
+        date.value=last[0].value;
+        start.value=last[2].value;
+        end.value="";
+        row.querySelector("button").onclick=()=>{row.remove();refreshSlots096()};
+        list.append(row);refreshSlots096();
+        row.scrollIntoView({block:"start"});
+      }
+      function collectSlots096(){
+        const ss=[{date:$("day").value,start:$("start").value,end:$("end").value}];
+        for(const row of $("extraSlots096").children){
+          const [date,start,end]=[...row.querySelectorAll("input")].map(el=>el.value);
+          ss.push({date,start,end});
+        }
+        ss.forEach((s,i)=>{
+          if(!s.date||s.date<D.today||!s.start||!s.end||s.start>=s.end)
+            throw Error("請檢查時段 "+(i+1)+" 的日期與時間，結束時間須晚於開始時間。");
+          const j=ss.findIndex((t,k)=>k<i&&t.date===s.date&&s.start<t.end&&t.start<s.end);
+          if(j>=0)throw Error("時段 "+(j+1)+" 與時段 "+(i+1)+" 重疊，請調整。");
+        });
+        return ss.sort((a,b)=>a.date.localeCompare(b.date)||a.start.localeCompare(b.start));
+      }
+      function collect() {
+        if(mode==="single")return collectSlots096();
+        let dates;
+        if (mode === "multiple")
+          dates = [...$("days").querySelectorAll("input")].map((x) => x.value);
+        else if (mode === "repeat") {
+          if($("last").value<$("day").value)throw Error("結束日期不得早於起始日期。");
+          dates = [];
+          let d = new Date($("day").value + "T00:00:00Z"),
+            end = new Date($("last").value + "T00:00:00Z");
+          while (d <= end && dates.length < 91) {
+            dates.push(d.toISOString().slice(0, 10));
+            d.setUTCDate(d.getUTCDate() + 7);
+          }
+        } else dates = [$("day").value];
+        if (!dates.length || dates.some(d=>!d||d<(D.today))) throw Error("所有日期須在今日（"+(D.today)+"）或之後");
+        return dates.map((date) => ({ date, start: $("start").value, end: $("end").value }));
+      }
+      function showResult7(el){
+        if(el)el.scrollIntoView({block:"center"});
+      }
+      function validate7(onlyTime=false){
+        const box=$("studentFields");
+        box.querySelectorAll(".fieldError7").forEach(e=>e.remove());
+        box.querySelectorAll("[aria-invalid]").forEach(e=>{e.removeAttribute("aria-invalid");e.removeAttribute("aria-describedby")});
+        $("msg").textContent="";$("availability").textContent="";
+        let n=0;
+        function mark(el,text){
+          if(!el||el.hasAttribute("aria-invalid"))return;
+          const error=document.createElement("span");
+          error.id="err7_"+(++n);error.className="fieldError7";error.textContent=text;
+          el.setAttribute("aria-invalid","true");el.setAttribute("aria-describedby",error.id);
+          (el.type==="checkbox"?el.closest("label"):el).after(error);
+          el.addEventListener("input",()=>{error.remove();el.removeAttribute("aria-invalid");el.removeAttribute("aria-describedby")},{once:true});
+        }
+        if(!$("lab").value)mark($("lab"),"請選擇實驗室。");
+        if(onlyTime&&!$("teacher").value)mark($("teacher"),"請先選擇指導老師，才能確認場地是否可共用。");
+        if(!onlyTime){
+          for(const [id,label] of [["teacher","指導老師"],["title","實驗名稱"],["description","實驗內容"],["equipment087","借用器材及藥品（無則填無）"]])
+            if(!$(id).value.trim().replace(/^(?:'\s*)+/,""))mark($(id),id==="teacher"?"請選擇指導老師。":"請填寫"+label+"。");
+          if(!$("consent").checked)mark($("consent"),"請先閱讀並同意使用規定。");
+        }
+        for(const el of box.querySelectorAll('input[type=date],input[type=time]')){
+          if(!el.value)mark(el,el.type==="date"?"請選擇日期。":"請填寫時間。");
+          else if(el.type==="date"&&el.value<D.today)mark(el,"日期不可早於今天。");
+        }
+        if($("start").value>=$("end").value)mark($("end"),"結束時間須晚於開始時間。");
+        if(mode==="repeat"&&$("last").value<$("day").value)mark($("last"),"結束日期不得早於起始日期。");
+        for(const row of box.querySelectorAll(".slot096")){
+          const [,start,end]=row.querySelectorAll("input");
+          if(start.value>=end.value)mark(end,"結束時間須晚於開始時間。");
+        }
+        let ss;
+        if(!box.querySelector('input[type=date][aria-invalid],input[type=time][aria-invalid]')){
+          try{
+            ss=collect();
+            if(ss.length>90)mark($("last")||$("mode"),"每案最多 90 個時段。");
+            if(mode==="multiple"){
+              const seen=new Set();
+              for(const el of $("days").querySelectorAll("input")){
+                if(seen.has(el.value))mark(el,"日期重複。不同時段請改用單次或多個時段。");
+                seen.add(el.value);
+              }
+            }
+            const now=new Date(Date.now()+8*3600000).toISOString().slice(0,16);
+            for(const t of ss)if(t.date+"T"+t.start<=now){
+              const row=[...box.querySelectorAll(".slot096")].find(r=>r.querySelector("input").value===t.date&&r.querySelector("input[type=time]").value===t.start);
+              mark(row?row.querySelector("input[type=time]"):$("start"),t.date+" 開始時間必須晚於現在。");
+            }
+          }catch(e){
+            const m=e.message.match(/與時段 (\d+)/);
+            mark(m?box.querySelectorAll(".slot096")[Number(m[1])-2]?.querySelector("input[type=time]"):$("mode"),e.message);
+          }
+        }
+        const first=box.querySelector("[aria-invalid]");
+        if(first){first.focus({preventScroll:true});showResult7(first);return null;}
+        return ss;
+      }
+      function checkAvailability(){
+        const ss=validate7(true);if(!ss)return;
+        const out=$("availability");
+        if(previewRole){out.textContent=ss.map(s=>s.date+" "+s.start+"–"+s.end+" 示範可用").join("\n");showResult7(out);return;}
+        act(async()=>{
+          const teacher=$("teacher").value,labId=$("lab").value;
+          const r=await rpc("availability",labId,ss,teacher);
+          if(teacher!==$("teacher").value||labId!==$("lab").value)return;
+          out.dataset.tone=r.some(x=>!x.available)?"blocked":r.some(x=>x.shared)?"shared":"";
+          out.textContent=r.map(x=>x.date+" "+x.start+"–"+x.end+" "+(x.available?(x.shared?"此時段可共用，已有相同指導老師的申請。":"可申請"):(x.reason||"時段衝突"))).join("\n")+"\n以送出及最終簽核時檢查為準。";
+          out.scrollIntoView({block:"start"});
+        });
+      }
+      function send() {
+        if(busy)return;
+        if(pending096){act(checkPending096);return;}
+        const ss=validate7();if(!ss)return;
+        if(previewRole){$("availability").textContent="預覽 "+ss.length+" 個時段，不會建立申請。";showResult7($("availability"));return;}
+        act(async () => {
+          const input={
+            lab: $("lab").value,
+            teacher: $("teacher").value,
+            title: $("title").value,
+            description: $("description").value,
+            equipment: $("equipment087").value, remarks: $("remarks087").value,
+            consent: $("consent").checked,
+            sessions: ss,
+          };
+          submitToken096=submitToken096||token096();input.requestId=submitToken096;
+          await startPending096({kind:"submit",id:"",token:submitToken096,input,rpc:"submit",args:[input]});
+        });
+      }
+      function renderList() {
+        if(D.u.role==="student") {renderStudentList085();return;}
+        if(D.u.role==="admin"&&metric7!=="all"&&[$("statusFilter"),$("queryFilter"),$("dateFilter")].some(el=>el.value)){
+          metric7="all";
+          for(const b of document.querySelectorAll("[data-metric]"))b.setAttribute("aria-pressed",String(b.dataset.metric==="all"));
+        }
+
+        $("list").innerHTML =
+          `<h2>申請總覽</h2><div class="wide"><table class="admin-table090"><thead><tr><th>申請資料</th><th>場地／時段</th><th>辦理狀態</th><th>操作</th></tr></thead><tbody>` +
+          D.apps
+            .map((a,i)=>({a,i})).sort((x,y)=>Number(canSign(y.a))-Number(canSign(x.a))).filter(({a})=>(!$("statusFilter").value || caseLabel096(a)===$("statusFilter").value || a.status===$("statusFilter").value || ($("statusFilter").value==="CLOSED"&&isClosed096(a)) || ($("statusFilter").value==="PDF_PENDING"&&a.status==="APPROVED"&&!a.pdf)) && studentPhaseFilter081(a) && (!$("dateFilter").value || JSON.parse(a.sessions).some(s=>s.date===$("dateFilter").value)) && [a.title,a.name,lab(a.lab),a.id].join(" ").toLowerCase().includes($("queryFilter").value.trim().toLowerCase()))
+            .map(
+              ({a, i}) =>
+                `<tr><td><h3>${esc(a.title)}</h3><p class="muted">${esc(a.id)}</p><div>${esc(a.classNo||"")} ${esc(a.name)}</div><p class="muted">指導老師：${esc(teacher(a.teacher))}</p></td><td><strong>${esc(lab(a.lab))}</strong><pre>${esc(JSON.parse(a.sessions).map(s=>s.date+" "+s.start+"–"+s.end).join("\n"))}</pre></td><td><span class="status" data-tone="${tone090(a)}">${esc(caseLabel096(a))}</span>${parentProgressText(a)}</td><td class="actions090"><button onclick="openDetail(${i})">查看${canSign(a) ? "／簽核" : ""}</button>${canParent084(a)?`<button onclick="openParent084(${i})">請家長簽署同意書</button>`:""}${isClosed096(a) ? `<button class="secondary" onclick="downloadPdf(${i})">下載 ${D.u.role==="student"?"通行聯 PDF":"PDF"}</button><button class="secondary" onclick="previewPdf07(${i})">預覽／列印${D.u.role==="student"?"通行聯":""}</button>${D.u.role==='admin'&&!previewRole?`<button class="secondary" onclick="verifyPdfUI07(${i})">存證查驗</button>`:""}` : ""}${a.status === "APPROVED" && !a.pdf && D.u.role === "admin" ? `<button onclick="act(async()=>{await rpc('retryPdf',D.apps[${i}].id);await load()})">補產PDF</button>` : ""}${D.u.role === "admin" && a.status === "ADMIN" ? `${a.adminDone&&a.parentRequired===a.parentDone?`<button onclick="recoverParent(${i})">重試完成核准</button>`:""}` : ""}${["TEACHER", "ADMIN", "APPROVED"].includes(a.status) && (D.u.role === "admin" || D.u.email === a.email) ? `<button class="secondary" onclick="cancelApp(${i})">取消</button>` : ""}</td></tr>`,
+            )
+            .join("")+"</tbody></table></div>";
+        if (!$("list").querySelector("tbody tr")) $("list").insertAdjacentHTML("beforeend",'<p class="empty">目前沒有符合條件的申請紀錄。</p>');
+      }
+      function canParent084(a){return D.u.role==='student'&&D.u.email===a.email&&a.status==='ADMIN'&&a.parentDevice&&Number(a.parentDone||0)===0;}
+      function openParent084(i){if(pending096){act(checkPending096);return;}const a=D.apps[i];if(!canParent084(a))return;if(!previewRole&&window.nearExpiry982?.()&&!confirm('登入即將到期，未送出的簽名不會保留。仍要開啟家長簽名嗎？'))return;
+        const times=JSON.parse(a.sessions).map(t=>esc(t.date)+"　"+esc(t.start)+"–"+esc(t.end)).join("<br>");
+        $("detail").innerHTML=`<div class="sig-hide095 parentTop096"><h2>課後實驗家長同意書</h2><button type="button" onclick="if(!busy&&!pending096)$('dlg').close()">關閉</button></div><div class="sig-hide095">
+          <div class="parentBrief"><strong>${esc(a.classNo)} ${esc(a.name)} · ${esc(a.title)}</strong><br>${times}<br>${esc(lab(a.lab))} · 指導老師 ${esc(teacher(a.teacher))}</div>
+          <p class="parentText">${esc(a.description)}</p>
+          <p class="parentText">器材及藥品：${esc(a.equipment||"無")}</p>
+          ${a.remarks?`<p class="parentText">備註：${esc(a.remarks)}</p>`:""}
+          </div>`+signatureArea095(a,true,i,'<p class="sig-consent095">我是這位學生的家長或監護人。我已閱讀申請內容，同意孩子在上述時間及地點進行實驗，並由我本人簽名。</p>');
+        $("dialogError").textContent="";$("dlg").classList.add("parentPage096");$("dlg").showModal();$("dlg").scrollTop=0;padInit(a,true);
+      }
+      function sendParent084(i){
+        const a=D.apps[i];
+        act(async()=>{
+          if(!canParent084(a)||!sig095?.parent||sig095.a!==a)throw Error("請重新開啟這份家長同意書");
+          if(!ink)throw Error("請家長完整簽名後再送出。");
+          if(previewRole){
+            a.parentDone=1;a.parentsSignedAt=new Date().toISOString();
+            clearParentPreview096();renderList();return;
+          }
+          // 由明確標示同意的送出按鈕觸發，保留本次資料供斷線查詢及重試。
+          const token=token096();
+          await startPending096({kind:"parent",id:a.id,token,rpc:"signParentOnDevice084",
+            args:[a.id,a.hash,$("pad").toDataURL(),true,normalizedStrokes096(),token]});
+        });
+      }
+      function clearParentPreview096(){
+        strokes095=[];activeStroke095=null;pointer095=null;sig095=null;sigMode095="";ink=false;
+        $("dlg").classList.remove("sig-full095","parentPage096");
+        $("detail").innerHTML="<h2>試簽完成</h2><p>請將手機交還學生。這是預覽，未儲存或送出簽名。</p>";
+      }
+      function canSign(a) {
+        return (
+          (a.status === "TEACHER" && D.u.role === "teacher" && D.u.email === a.teacher) ||
+          (a.status === "ADMIN" && D.u.role === "admin" && !a.adminDone)
+        );
+      }
+      function uploadStamp(){ act(async()=>{const f=$("stampFile").files[0]; if(!f) throw Error("請先選擇職章圖檔"); if(f.type!=="image/png" || f.size>375000) throw Error("請選擇小於 375 KB 的 PNG"); const data=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);}); await rpc("saveAdminStamp",data); await load();}); }
+      function openDetail(i) {
+        if(pending096){act(checkPending096);return;}
+        let a = D.apps[i];
+        $("detail").innerHTML =
+          caseFields7(a) +
+          (D.u.role==="student"?studentProgress096(a):"") +
+          (canSign(a) && a.status==="TEACHER" && a.teacherSignedAt ? `<p class="muted">系統已有本案教師簽署紀錄，但尚未進入下一階段。確認內容後可接續原簽署，不必重簽。</p><button onclick="recoverTeacherUI096(${i})">接續既有簽核</button>` : "") +
+          (canSign(a)
+            ? `${D.u.role === "admin" ? `<div class="sig-hide095"><label>簽署方式</label><select id="signMethod" onchange="updateMethod095()"><option value="sign">手寫簽名</option><option value="stamp" ${D.stampCustom?"selected":""} ${D.stampCustom||previewRole?"":"disabled"}>${D.stampCustom||previewRole?"電子職章（使用目前設定）":"電子職章（尚未上傳正式職章）"}</option></select></div>` : ""}${signatureArea095(a,false,i,`<label class="sig-consent095"><input type="checkbox" id="agree">本人已審閱完整申請內容，同意以本次電子簽名核准。</label>`)}<div class="sig-hide095"><label>退回原因</label><textarea id="reason"></textarea><button class="secondary" onclick="approve(${i},'return')">退回</button></div>`
+            : "");
+        $("dialogError").textContent="";
+        $("dlg").classList.toggle("review7",!!canSign(a));
+        if(canSign(a)){
+          const detail=$("detail"),right=document.createElement("div");
+          while(detail.children.length>1)right.append(detail.children[1]);
+          detail.append(right);
+        }
+        $("dlg").showModal();$("dlg").scrollTop=0;
+        if (canSign(a)) padInit(a,false);
+      }
+      // v0.9.5：沿用同一畫布，不因旋轉或切換顯示方式清空筆跡。
+      let ink=false, sig095=null, strokes095=[], activeStroke095=null, pointer095=null, sigMode095="";
+      const landscape095=window.matchMedia("(orientation: landscape) and (max-height:600px) and (pointer:coarse)");
+      function signatureArea095(a,parent,i,consent){
+        return `<div id="sigArea095" class="${parent?'parentSimple':''}"><p class="sig-context095"><strong>${esc(a.title)}</strong><span id="sigName095">${esc(parent?"家長親簽":D.u.name+"｜"+roleLabel090(D.u.role))}</span></p><div id="sigDrawing095"><label for="pad">${parent?"家長親筆簽名":"手寫簽名"}<span class="required087">*</span></label><canvas id="pad" width="900" height="360" aria-label="手寫簽名板"></canvas><div class="sig-toolbar095"><button type="button" id="undo095" class="secondary" onclick="undoPad095()">復原上一筆</button><button type="button" class="secondary" onclick="clearPad()">清除重簽</button><button type="button" id="expand095" class="secondary sig-expand095" onclick="toggleSignature095()">放大／橫式簽名</button></div><p class="sig-hint095">可直接在此簽名，也可旋轉手機或點選放大；切換時保留原筆跡。</p></div>${consent}<div class="sig-submit095"><button type="button" onclick="${parent?`sendParent084(${i})`:`approve(${i},'approve')`}">${parent?"確認同意並送出簽名":"簽署並核准"}</button></div></div>`;
+      }
+      function refreshSigName095(){
+        if(!sig095||!$('sigName095'))return;
+        $('sigName095').textContent=sig095.parent?"家長親簽":D.u.name+"｜"+roleLabel090(D.u.role);
+      }
+      function updateMethod095(){
+        const useStamp=$('signMethod')?.value==='stamp';
+        if($('sigDrawing095'))$('sigDrawing095').hidden=useStamp;
+        if(useStamp&&sigMode095)setSignatureMode095(false);
+      }
+      function setSignatureMode095(open,origin='manual'){
+        if(!sig095||busy||(open&&$('signMethod')?.value==='stamp'))return;
+        if(open){refreshSigName095();$('dialogError').textContent="";}
+        $('dlg').classList.toggle('sig-full095',open);sigMode095=open?origin:"";
+        $('expand095').textContent=open?"返回申請內容":"放大／橫式簽名";
+        if(open)$('dlg').scrollTop=0;
+        else $('pad')?.scrollIntoView({block:'nearest'});
+      }
+      function toggleSignature095(){setSignatureMode095(!sigMode095,'manual');}
+      function updatePadTools095(){
+        if($('undo095'))$('undo095').disabled=busy||!strokes095.length;
+      }
+      function drawStroke095(ctx,points){
+        if(!points.length)return;
+        if(points.length===1){ctx.beginPath();ctx.fillStyle=ctx.strokeStyle;ctx.arc(points[0].x,points[0].y,ctx.lineWidth/2,0,2*Math.PI);ctx.fill();return;}
+        ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+        for(let j=1;j<points.length;j++)ctx.lineTo(points[j].x,points[j].y);
+        ctx.stroke();
+      }
+      function normalizedStrokes096(){const c=$("pad");return strokes095.map(line=>line.map(p=>({x:p.x/c.width,y:p.y/c.height})));}
+      function validInk096(){const lines=normalizedStrokes096();let n=0,d=0;for(const line of lines){n+=line.length;for(let j=1;j<line.length;j++)d+=Math.hypot(line[j].x-line[j-1].x,line[j].y-line[j-1].y);}return n>=5&&n<=10000&&lines.length<=500&&d>=0.035;}
+      function redrawPad095(){
+        const c=$('pad');if(!c)return;const ctx=c.getContext('2d');
+        ctx.clearRect(0,0,c.width,c.height);
+        for(const points of strokes095)drawStroke095(ctx,points);
+        ink=validInk096();updatePadTools095();
+      }
+      function padInit(a,parent){
+        const c=$('pad'),ctx=c.getContext('2d');
+        sig095={parent,a};strokes095=[];activeStroke095=null;pointer095=null;sigMode095="";ink=false;
+        $('dlg').classList.remove('sig-full095');
+        ctx.strokeStyle='#182435';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
+        function xy(e){const r=c.getBoundingClientRect();const w=c.clientWidth,h=c.clientHeight;
+          return {x:Math.max(0,Math.min(c.width,(e.clientX-r.left-c.clientLeft)*c.width/Math.max(1,w))),y:Math.max(0,Math.min(c.height,(e.clientY-r.top-c.clientTop)*c.height/Math.max(1,h)))};}
+        c.onpointerdown=e=>{
+          if(busy||pending096||pointer095!==null||e.button!==0)return;
+          e.preventDefault();pointer095=e.pointerId;activeStroke095=[xy(e)];drawStroke095(ctx,activeStroke095);c.setPointerCapture(e.pointerId);
+        };
+        c.onpointermove=e=>{
+          if(busy||pointer095!==e.pointerId||!activeStroke095)return;
+          const p=xy(e),last=activeStroke095[activeStroke095.length-1];
+          if(Math.hypot(p.x-last.x,p.y-last.y)<0.75)return;
+          activeStroke095.push(p);drawStroke095(ctx,[last,p]);
+        };
+        const finish=e=>{
+          if(pointer095!==e.pointerId)return;
+          if(activeStroke095?.length>0)strokes095.push(activeStroke095);
+          activeStroke095=null;pointer095=null;redrawPad095();
+        };
+        c.onpointerup=finish;c.onpointercancel=finish;c.onlostpointercapture=finish;
+        refreshSigName095();updateMethod095();updatePadTools095();
+        if(landscape095.matches&&!parent)setSignatureMode095(true,'auto');
+      }
+      function clearPad(){if(busy||pending096)return;strokes095=[];activeStroke095=null;pointer095=null;redrawPad095();}
+      function undoPad095(){if(busy||pending096)return;strokes095.pop();redrawPad095();}
+      function landscapeChanged095(){
+        if(!sig095||!$('dlg').open)return;
+        // 旋轉時保留尚未結束的筆劃，避免意外清除。
+        if(activeStroke095?.length>0)strokes095.push(activeStroke095);
+        activeStroke095=null;pointer095=null;redrawPad095();
+        if(landscape095.matches&&!sigMode095&&(!sig095.parent||strokes095.length>0))setSignatureMode095(true,'auto');
+        else if(!landscape095.matches&&sigMode095==='auto')setSignatureMode095(false);
+      }
+      if(landscape095.addEventListener)landscape095.addEventListener('change',landscapeChanged095);
+      else landscape095.addListener(landscapeChanged095);
+      $('dlg').addEventListener('cancel',e=>{if(busy||pending096){e.preventDefault();return;}if(sigMode095){e.preventDefault();setSignatureMode095(false);}});
+      $('dlg').addEventListener('close',()=>{$('dlg').classList.remove('sig-full095','parentPage096','review7');sig095=null;sigMode095="";strokes095=[];activeStroke095=null;pointer095=null;ink=false;});
+      function recoverTeacherUI096(i){
+        if(previewRole||!confirm("確認沿用已存證的教師簽署，接續案件流程？"))return;
+        act(async()=>{await rpc("sign",D.apps[i].id,"approve","",true,"","sign");$("dlg").close();await load();});
+      }
+      function approve(i, d) {
+        if(previewRole){$("dialogError").textContent="預覽模式：不會儲存簽名或核准紀錄。";return;}
+        act(async () => {
+          const method = $("signMethod")?.value || "sign";
+          if(pending096){await checkPending096();return;}
+          if (d === "approve" && method !== "stamp" && !ink) throw Error("請完整手寫簽名（筆跡過短不會送出）");
+          if(d==="approve"&&!$("agree").checked)throw Error("請勾選同意");
+          const a=D.apps[i];
+          if(d==="return"){await rpc("sign",a.id,d,"",false,$("reason").value,method);$("dlg").close();await load();return;}
+          const token=token096();
+          await startPending096({kind:D.u.role,id:a.id,token,rpc:"sign",args:[a.id,d,method==="stamp"?"":$("pad").toDataURL(),true,"",method,method==="stamp"?[]:normalizedStrokes096(),token]});
+        });
+      }
+      function cancelApp(i) {
+        if(previewRole){$("msg").textContent="預覽模式：不會取消正式申請。";showResult7($("msg"));return;}
+        let reason="";
+        if(D.u.role==="admin"){
+          reason=prompt("取消原因（必填，將列入通知信及稽核，限 500 字）");
+          if(reason===null)return;
+          if(!reason.trim()||reason.trim().length>500){$("msg").textContent="請填寫 1 至 500 字的取消原因。";showResult7($("msg"));return;}
+        }
+        if (confirm(D.apps[i].status==="APPROVED"?"確定取消？已列印的通行聯將失效；若已繳交守衛室，請立即通知守衛室作廢。":"確定取消？"))
+          act(async () => {
+            const id=D.apps[i].id;
+            await rpc("cancel",id,reason);
+            try{await load();$("msg").textContent="已取消申請 "+id;}
+            catch(e){$("msg").textContent="已取消申請 "+id+"，清單暫時無法更新。";}
+          });
+      }
+      function downloadPdf(i) {
+        if(previewRole)return;
+        act(async () => {
+          let s = await rpc("pdf", D.apps[i].id),
+            bytes = Uint8Array.from(atob(s), (c) => c.charCodeAt(0)),
+            url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })),
+            a = document.createElement("a");
+          a.href = url;
+          a.download = D.apps[i].id + ".pdf";
+          document.body.append(a);a.click();a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+        });
+      }
+      function previewStamp07(){const w=Number($('stampWidth07').value);$('stampWidthText07').textContent=w+' px';$('stampLayout07').style.textAlign=$('stampAlign07').value.toLowerCase();$('stampLayoutImage07').style.width=w+'px';}
+      function saveStampStyleUI07(){act(async()=>{await rpc('saveStampStyle07',Number($('stampWidth07').value),$('stampAlign07').value);$('msg').textContent='已儲存，新簽署適用；歷史文件不變。';});}
+      let pdfUrl07='';
+      function showPdf07(blob,title,filename){if(pdfUrl07)URL.revokeObjectURL(pdfUrl07);pdfUrl07=URL.createObjectURL(blob);$('pdfTitle07').textContent=title;$('pdfFrame07').src=pdfUrl07;$('pdfOpen07').href=pdfUrl07;const a=$('pdfDownload07');a.href=pdfUrl07;a.download=filename;a.textContent=blob.type==='application/pdf'?'下載 PDF':'下載空白 HTML';$('pdfNote07').textContent='若內嵌預覽未顯示，請另開文件或下載後列印。正式通行聯以 A4 單面列印全部頁面。有虛線時請沿線裁切，上聯自行留存、下聯須於使用前繳交守衛室。';$('pdfDlg07').showModal();}
+      function previewPdf07(i){if(!previewRole&&window.matchMedia("(max-width:760px), (pointer:coarse)").matches)return downloadPdf(i);if(previewRole){$('msg').textContent='預覽模式：不會讀取正式文件';return;}act(async()=>{const id=D.apps[i].id,s=await rpc('pdf',id);showPdf07(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:'application/pdf'}),id+'｜文件預覽',id+'.pdf');});}
+      function verifyPdfUI07(i){
+        if(previewRole)return;
+        const id=D.apps[i].id;
+        act(async()=>{
+          const x=await rpc("verifyDocument07",id);
+          const labels={ok:"一致",invalid:"不一致",missing:"遺失或無法取得",unknown:"無法確認"};
+          $("dialogError").textContent="";
+          $("detail").innerHTML='<h2>電子存證查驗</h2><p>'+esc(id)+'</p><p>申請內容：'+(x.content?'一致':'不一致')+'<br>必要簽署：'+(x.complete?'完整':'不完整')+'<br>簽署順序：'+(x.sequence?'符合':'不符合')+'<br>完整存證：'+esc(labels[x.pdfState])+'<br>通行聯：'+esc(labels[x.passState])+'</p>'+x.checks.map(c=>'<p>'+esc(c.name)+'｜'+esc(c.time)+'｜'+esc(labels[c.state])+'</p>').join('')+'<p class="muted">查驗僅比對校內存證。缺少基準時無法確認一致性。</p>';
+          if(x.repairable){
+            const button=document.createElement("button");button.textContent="重產通行聯";
+            button.onclick=()=>{if(confirm("確定重產本案通行聯？原檔將保留，不另寄通知。"))act(async()=>{
+              await rpc("rebuildPassR7",id);
+              $("detail").textContent="已重產通行聯並完成查驗。請學生重新下載。";
+              $("dlg").scrollTop=0;
+            })};
+            $("detail").append(button);
+          }
+          $("dlg").showModal();$("dlg").scrollTop=0;
+        });
+      }
+      function blankForm07(){if(previewRole)return;const copy=(name)=>'<section><h1>國立宜蘭高級中學</h1><h2>科學館課外時間實驗室使用申請單</h2><p>'+name+'｜紙本備援・尚未核准</p><table>'+['申請學生（班級、姓名）','使用場地','使用日期及時間','實驗名稱','實驗內容','借用器材及藥品','備註（選填）'].map(n=>'<tr><th>'+n+'</th><td></td></tr>').join('')+'<tr><th>指導老師簽章</th><td></td></tr><tr><th>家長同意（1位即可）</th><td></td></tr><tr><th>設備組長簽章</th><td></td></tr></table><p>完成簽核後上聯自行留存、下聯繳交守衛室；多日期申請可另附清冊。</p></section>';const h='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>空白申請單</title><style>@page{size:A4;margin:12mm}body{font:12pt sans-serif;color:#222}h1,h2{text-align:center;margin:4px;font-size:14pt}table{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:5px;height:25px;text-align:left}th{width:34%}section{break-inside:avoid;margin-bottom:12px}hr{border:0;border-top:1px dashed #666}@media print{button{display:none}}</style><button onclick="window.print()">列印</button>'+copy('上聯｜學生自行留存')+'<hr>'+copy('下聯｜守衛室')+'</html>';showPdf07(new Blob([h],{type:'text/html'}),'空白紙本申請單','LAB-blank.html');}
+      function parentProgressText(a){return '<p class="muted">家長同意：'+(Number(a.parentDone)>0?'已簽署':'待簽署')+'｜設備組長：'+(a.adminDone?'已核准':'尚未核准')+'</p>'}
+      function recoverParent(i){act(async()=>{await rpc('recoverParentFinal',D.apps[i].id);await load()})}
+
+      function studentPhaseFilter081(a){return D.u.role!=="admin"||metricMatch7(a,metric7);}
+      function progressCard081(){return "";}
+      function studentLabel085(a){if(["RETURNED","CANCELLED","EXPIRED"].includes(a.status))return status[a.status];if(canParent084(a))return "請家長簽名";if(a.status==="APPROVED")return caseLabel096(a);return a.status==="TEACHER"?"等待老師確認":caseLabel096(a);}
+      // 現行行政流程：指導老師先審，家長與設備組並行，學生端最後一步提示列印及交件，文件備妥即結案。
+      function nextStep7(a){
+        const stopped=["RETURNED","CANCELLED","EXPIRED"].includes(a.status),approved=a.status==="APPROVED",teacherDone=(stopped&&!!a.teacherSignedAt)||a.status==="ADMIN"||approved,parentDone=Number(a.parentDone||0)>0||approved,adminDone=!!a.adminDone||approved,pdfDone=isClosed096(a);
+        return stopped?(status[a.status]||a.status)+"：流程已停止。":pdfDone?"本案已結案。請下載通行聯 PDF，以 A4 單面列印全部頁面。有虛線時請沿線裁切，上聯自行留存，下聯於使用前交給守衛室。":approved?"所有簽署已完成，通行聯 PDF 準備中。收到列印通知後，請回到這裡下載。":!teacherDone?(a.teacherSignedAt?"老師簽名已存證，等待接續簽核。":"等待指導老師簽核。"):!parentDone&&!adminDone?"請家長簽名，設備組審核可同時辦理。":!parentDone?"請一位家長閱讀並簽名。":!adminDone?"等待設備組核准。":"簽署已齊，等待系統完成核准。";
+      }
+      function studentProgress096(a){
+        const stopped=["RETURNED","CANCELLED","EXPIRED"].includes(a.status),approved=a.status==="APPROVED",teacherDone=(stopped&&!!a.teacherSignedAt)||a.status==="ADMIN"||approved,parentDone=Number(a.parentDone||0)>0||approved,adminDone=!!a.adminDone||approved,pdfDone=isClosed096(a);
+        const stage=(label,done,current=false,hint="")=>{const state=done?"done":current&&!stopped?"current":"waiting";return '<div class="flowStep096" data-state="'+state+'"><span class="flowMark096" aria-hidden="true">'+(done?"✓":state==="current"?"●":"○")+'</span><span>'+label+'<small>'+(hint||(done?"已完成":state==="current"?"進行中":"尚未開始"))+'</small></span></div>';};
+        const note=nextStep7(a);
+        return '<section class="studentProgress096" aria-label="申請進度"><div class="flowHeading096"><strong>申請進度</strong><span>'+esc(note)+'</span></div><div class="flow096">'+stage("已送件",true)+stage("指導老師",teacherDone,!teacherDone)+'<div class="flowBranch096" aria-label="可同時辦理">'+stage("家長同意",parentDone,teacherDone&&!parentDone)+stage("設備組核准",adminDone,teacherDone&&!adminDone)+'</div>'+stage("電子核准",approved,teacherDone&&parentDone&&adminDone&&!approved)+stage("通行聯 PDF",pdfDone,approved&&!pdfDone,pdfDone?"可下載 PDF":approved?"PDF 準備中":"")+'</div></section>';
+      }
+      function renderStudentList085(){
+        const q=($("studentSearch085")?.value||"").trim().toLowerCase();
+        const apps=D.apps.map((a,i)=>({a,i})).filter(({a})=>[a.id,a.title,lab(a.lab)].join(" ").toLowerCase().includes(q));
+        const ended=a=>isClosed096(a)||["RETURNED","EXPIRED","CANCELLED"].includes(a.status);
+        const group=closed=>apps.filter(({a})=>ended(a)===closed)
+          .sort((x,y)=>Number(canParent084(y.a))-Number(canParent084(x.a)))
+          .map(({a,i})=>{
+            const again=["RETURNED","EXPIRED","CANCELLED"].includes(a.status);
+            const canCancel=["TEACHER","ADMIN","APPROVED"].includes(a.status);
+            const primary=canParent084(a)?'<button onclick="openParent084('+i+')">請家長簽名</button>':
+              isClosed096(a)?'<button onclick="previewPdf07('+i+')">下載通行聯 PDF</button>':
+              again?'<button onclick="reapply7('+i+')">以此重新申請</button>':'';
+            const ss=JSON.parse(a.sessions);
+            return `<article><span class="status" data-tone="${tone090(a)}">${esc(studentLabel085(a))}</span>
+              <h3>${esc(a.title)}</h3><div class="studentmeta085">${esc(lab(a.lab))} · ${esc(a.id)}</div>
+              <p>${esc(again?(a.reason||"可沿用資料重新申請。"):nextStep7(a))}</p>
+              <div class="studentactions085">${primary||'<button onclick="openDetail('+i+')">查看申請內容</button>'}</div>
+              <details><summary>時段與進度（${ss.length} 段）</summary><div class="slotList096">${ss.map(s=>'<div>'+esc(s.date+'　'+s.start+'–'+s.end)+'</div>').join('')}</div>
+              ${studentProgress096(a)}
+              ${primary?'<button class="secondary" onclick="openDetail('+i+')">查看申請內容</button>':''}
+              ${canCancel?'<button class="cancelLink096" onclick="cancelApp('+i+')">取消申請</button>':''}</details></article>`;
+          }).join("");
+        const active=group(false),past=group(true);
+        $("list").innerHTML=(active?'<h2>辦理中</h2>'+active:'')+(past?'<h2>已結束</h2>'+past:'')||'<p class="empty">沒有符合的申請單。</p>';
+      }
+      function configureStudent081(){const el=$("studentTools081");if(D?.u?.role!=="student"){el.hidden=true;el.innerHTML="";$("list").hidden=false;return;}el.innerHTML=`<section><h2>我的申請單</h2><p class="muted">需要家長簽名或列印時，系統會寄信通知。</p><input id="studentSearch085" placeholder="搜尋申請編號或實驗名稱" oninput="renderStudentList085()"><button class="secondary" onclick="refreshStudent085()">重新查詢</button></section>`;studentTabSwitch085(studentTab085);}
+      function refreshStudent085(){if(previewRole){renderStudentList085();return;}act(async()=>{const x=await rpc("studentProgress081");D.apps=x.apps;renderStudentList085();});}
+    </script>
+    <script>
+const api98='https://script.google.com/macros/s/AKfycbxXsrcg6ckAz5bpFcsHZwQONafzeHa8zRW_UbcovO9PTfDPrsU-Yml1bVlAOuCmZO1q/exec',site98=location.origin+location.pathname;
+async function post98(action,data={}){
+ const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),60000);
+ let result;
+ try{
+  const r=await fetch(api98,{method:'POST',credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,site:site98,...data}),signal:ac.signal});
+  if(!r.ok)throw Error();
+  result=await r.json();
+ }catch(e){throw Error(ac.signal.aborted?'等候逾時，伺服器可能仍在處理。':'連線中斷，請確認網路與測試部署。');}
+ finally{clearTimeout(timer);}
+ if(!result.ok)throw Error(result.error||'操作失敗');
+ return result.data;
+}
+(()=>{
+const gate=$('gate97'),workspace=$('workspace97'),link=$('login97'),chooser=$('choose97'),box=$('gis98'),key='lab98.flow',pause='lab98.pause';
+let working=false,active=null,late,epoch=0,target='',warning982,deadline982=0;
+function notice(text){$('notice97').textContent=String(text||'').replace(/^ACCOUNT095:\s*/,'');}
+function hideLink(){
+ active=null;clearTimeout(late);
+ try{window.google?.accounts?.id?.cancel()}catch(_){}
+ box.replaceChildren();
+ link.hidden=chooser.hidden=$('renew97').hidden=true;
+}
+function reset(clearDraft=true){
+  clearTimeout(exp97);clearTimeout(warning982);deadline982=0;hideLink();
+  document.body.classList.add('loginOnly97');
+  workspace.hidden=true;gate.hidden=false;
+  if(clearDraft&&D?.u?.role==='student')draft7('clear');
+  session97='';D=null;previewRole=null;savedAdmin=null;calData=null;calSeq++;
+  pending096=null;submitToken096='';case97='';sig095=null;strokes095=[];ink=false;
+  for(const id of ['dlg','pdfDlg07'])if($(id).open)$(id).close();
+  if(pdfUrl07){URL.revokeObjectURL(pdfUrl07);pdfUrl07=null;}
+  $('pdfFrame07').removeAttribute('src');
+  for(const id of ['issues982','expiry982','who','form','detail','list','adminNav','studentTools081','previewBar','msg','recover096','recoverDialog096','pdfTitle07','pdfNote07'])$(id).textContent='';
+
+  window.scrollTo(0,0);
+}
+
+function stop(){
+ try{window.google?.accounts?.id?.disableAutoSelect()}catch(_){}
+ try{sessionStorage.setItem(pause,'1')}catch(_){}
+}
+function manual(msg){
+ hideLink();working=false;notice(msg);
+ link.hidden=false;link.textContent='使用 Google 帳號登入';
+ chooser.hidden=false;
+}
+function rnd(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('')}
+async function start(choose){
+ const proof=rnd(),until=Date.now()+580000;
+ const r=await post98('start',{proof,choose});
+ const u=new URL(r.url),state=u.searchParams.get('state');
+ if(u.origin!=='https://accounts.google.com'||u.pathname!=='/o/oauth2/v2/auth'||!state||u.searchParams.get('redirect_uri')!==site98||u.searchParams.get('nonce')!==r.nonce)throw Error('請核對登入設定。');
+ return {...r,proof,until,state};
+}
+async function redirect(choose){
+ if(working)return;
+ const rev=++epoch;working=true;hideLink();notice('正在前往 Google…');
+ try{
+  const f=await start(choose);if(rev!==epoch)return;
+  sessionStorage.setItem(key,JSON.stringify({state:f.state,proof:f.proof,until:f.until,target}));
+  location.assign(f.url);
+ }catch(e){if(rev===epoch)manual(e.name==='SecurityError'?'請允許分頁暫存。':e.message)}
+}
+async function finish(action,f,extra){
+ if(working)return;
+ const rev=++epoch;working=true;hideLink();notice('正在核對校務帳號與實驗室權限…');
+ try{
+  if(Date.now()>=f.until)throw Error('登入已逾時，請重新登入。');
+  const ticket=await post98(action,{state:f.state,proof:f.proof,...extra});
+  if(rev!==epoch)return;
+  const token=await post98('redeem',{ticket,proof:f.proof});
+  if(rev!==epoch){post98('logout',{session:token}).catch(()=>{});return;}
+  session97=token;case97=target;located7=false;deadline982=Date.now()+3600000;
+  await load();
+  if(rev!==epoch)return;
+  if(!D||!session97)throw Error('請重新登入。');
+  try{sessionStorage.removeItem(pause)}catch(_){}
+  working=false;gate.hidden=true;document.body.classList.remove('loginOnly97');workspace.hidden=false;
+  notice('');
+  warning982=setTimeout(()=>{$('expiry982').textContent='登入即將到期，請先完成目前操作。簽名不會暫存。';},Math.max(0,deadline982-Date.now()-300000));
+  exp97=setTimeout(expire97,Math.max(0,deadline982-Date.now()));
+ }catch(e){
+  if(rev!==epoch)return;
+  const old=session97;reset();stop();if(old)post98('logout',{session:old}).catch(()=>{});
+  manual(e.message);
+ }
+}
+function googleUI(f){
+ active=f;chooser.hidden=false;notice('');
+ const valid=()=>active===f&&!working;
+ const fallback=()=>{if(valid()&&!box.querySelector('iframe'))link.hidden=false;};
+ const script=document.createElement('script');
+ script.src='https://accounts.google.com/gsi/client';script.async=true;
+ script.onerror=fallback;late=setTimeout(fallback,6000);
+ script.onload=()=>{
+  if(!valid())return;
+  try{
+   const id=google.accounts.id;
+   id.initialize({client_id:f.client,nonce:f.nonce,hd:'gapp.ylsh.ilc.edu.tw',auto_select:true,use_fedcm_for_prompt:true,callback:r=>{
+    if(valid())finish('gis',f,{credential:r.credential});
+   }});
+   id.renderButton(box,{theme:'outline',size:'large',locale:'zh_TW',width:Math.min(330,box.clientWidth-4)});
+   if(box.querySelector('iframe'))link.hidden=true;
+   id.prompt();
+  }catch(_){fallback()}
+ };
+ document.head.appendChild(script);
+}
+window.nearExpiry982=()=>deadline982>0&&deadline982-Date.now()<300000;
+window.expire97=()=>{
+ if(!session97)return;
+ ++epoch;reset(false);stop();manual('登入已到期或權限已變更。請在此分頁用原帳號登入，還原已暫存的文字草稿。');
+};
+async function leave(change){
+ if(busy||working||!session97||previewRole)return;
+ if(pending096){showResult7($('recover096'));return;}
+ const old=session97;target='';working=true;const rev=++epoch;
+ reset();stop();notice('正在登出…');
+ try{await post98('logout',{session:old});}
+ catch(_){if(rev===epoch)manual('已清除本頁身分，無法確認伺服器登出。請確認網路。');return;}
+ if(rev!==epoch)return;
+ working=false;if(change)return redirect(true);
+ manual('已登出。');
+}
+link.onclick=e=>{e.preventDefault();redirect(false)};
+chooser.onclick=e=>{e.preventDefault();redirect(true)};
+$('accountLink095').onclick=()=>leave(true);
+$('out97').onclick=()=>leave(false);
+$('renew97').onclick=()=>location.reload();
+async function begin(){
+ const q=new URLSearchParams(location.search);
+ if(location.hash||location.search)history.replaceState(null,'',location.pathname);
+ if(window.self!==window.top||!/^https:\/\/[a-z0-9-]+\.github\.io\/lab-beta\/$/.test(site98)||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(api98)){notice('請從已設定的 GitHub Pages 測試網址進入。');return;}
+ const validCase=x=>/^LAB-[a-f0-9]{8}-[a-f0-9]{3}$/i.test(x||'')?x:'';
+ target=validCase(q.get('case'));
+ if(q.has('code')||q.has('state')||q.has('error')){
+  const f=JSON.parse(sessionStorage.getItem(key)||'null');sessionStorage.removeItem(key);
+  if(!f||q.getAll('state').length!==1||f.state!==q.get('state'))throw Error('登入來源不符，請重新登入。');
+  target=validCase(f.target);
+  if(q.has('error')||q.getAll('code').length!==1)throw Error('已取消登入，請重新選擇校務帳號。');
+  return finish('code',f,{code:q.get('code')});
+ }
+ try{if(sessionStorage.getItem(pause))return manual('')}catch(_){}
+ notice('正在連線至驗證服務…');
+ const rev=epoch,f=await start(false);if(rev===epoch)googleUI(f);
+}
+window.addEventListener('pagehide',()=>{++epoch;reset(false);notice('')});
+window.addEventListener('pageshow',e=>{if(e.persisted)manual('請重新選擇校務帳號。')});
+begin().catch(e=>{manual(e.message);$('renew97').hidden=false;$('renew97').textContent='重新連線'});
+})();
+
+</script></body></html>
